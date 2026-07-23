@@ -1,0 +1,636 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* Cream is the default theme (on :root); every other theme overrides the same
+   token set under a [data-theme='<id>'] selector. The active id is set on
+   <html data-theme> by the FOUC script in index.html and by the theme store.
+   See src/lib/themes.ts for the matching picker/Monaco palettes.
+
+   Cream — warm off-white surfaces, caramel/terracotta accent, editorial
+   typography (Newsreader / Hanken Grotesk / JetBrains Mono, self-hosted). */
+:root {
+  --color-surface: #faf4e6;
+  --color-surface-raised: #fffdf5;
+  --color-surface-sunken: #efe6cf;
+  --color-fg: #3b352a;
+  --color-fg-muted: #6f6553;
+  --color-fg-subtle: #9c8f76;
+  --color-line: #e4d8bd;
+  --color-line-soft: #ece1c6;
+  --color-accent: #c2703d;
+  --color-accent-hover: #a85c2e;
+  --color-accent-contrast: #fffdf5;
+  --color-accent-soft: rgba(194, 112, 61, 0.1);
+  --color-diff-added: #4a7c3f;
+  --color-diff-added-surface: #e9efd6;
+  --color-diff-removed: #b5402f;
+  --color-diff-removed-surface: #f6e2dc;
+  --color-pass: #4a7c3f;
+  --color-pass-surface: #e9efd6;
+  --color-fail: #b5402f;
+  --color-fail-surface: #f6e2dc;
+  --color-easy: #2f7d5e;
+  --color-easy-surface: #e3efe2;
+  --color-medium: #b07d1a;
+  --color-medium-surface: #f6ecd2;
+  --color-hard: #b5402f;
+  --color-hard-surface: #f6e2dc;
+
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Sand — high-contrast paper: near-white surfaces, near-black ink, ink accent. */
+[data-theme='sand'] {
+  --color-surface: #f7f5f0;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #ebe7df;
+  --color-fg: #1a1a17;
+  --color-fg-muted: #4a473f;
+  --color-fg-subtle: #76726a;
+  --color-line: #d8d3c8;
+  --color-line-soft: #e4e0d6;
+  --color-accent: #1a1a17;
+  --color-accent-hover: #000000;
+  --color-accent-contrast: #ffffff;
+  --color-accent-soft: rgba(26, 26, 23, 0.08);
+  --color-diff-added: #2f6e3f;
+  --color-diff-added-surface: #e6efe2;
+  --color-diff-removed: #b03022;
+  --color-diff-removed-surface: #f6e0dc;
+  --color-pass: #2f6e3f;
+  --color-pass-surface: #e6efe2;
+  --color-fail: #b03022;
+  --color-fail-surface: #f6e0dc;
+  --color-easy: #2f6e3f;
+  --color-easy-surface: #e6efe2;
+  --color-medium: #8a6a12;
+  --color-medium-surface: #f2ead0;
+  --color-hard: #b03022;
+  --color-hard-surface: #f6e0dc;
+}
+
+/* Forest — soft light greens, sage lines, leaf accent. */
+[data-theme='forest'] {
+  --color-surface: #f3f6ee;
+  --color-surface-raised: #fbfdf7;
+  --color-surface-sunken: #e4ecda;
+  --color-fg: #2c352a;
+  --color-fg-muted: #5a6553;
+  --color-fg-subtle: #8a9579;
+  --color-line: #d2ddc4;
+  --color-line-soft: #dde6d1;
+  --color-accent: #4f8a3f;
+  --color-accent-hover: #407030;
+  --color-accent-contrast: #fbfdf7;
+  --color-accent-soft: rgba(79, 138, 63, 0.12);
+  --color-diff-added: #3f7d4a;
+  --color-diff-added-surface: #e0efdc;
+  --color-diff-removed: #b5402f;
+  --color-diff-removed-surface: #f6e2dc;
+  --color-pass: #3f7d4a;
+  --color-pass-surface: #e0efdc;
+  --color-fail: #b5402f;
+  --color-fail-surface: #f6e2dc;
+  --color-easy: #2f7d5e;
+  --color-easy-surface: #e0efe5;
+  --color-medium: #9a7d1a;
+  --color-medium-surface: #f0ecd2;
+  --color-hard: #b5402f;
+  --color-hard-surface: #f6e2dc;
+}
+
+/* Ocean — cool light teals/blues, deep teal accent. */
+[data-theme='ocean'] {
+  --color-surface: #eef4f7;
+  --color-surface-raised: #f8fbfd;
+  --color-surface-sunken: #dde9ef;
+  --color-fg: #233039;
+  --color-fg-muted: #4f626e;
+  --color-fg-subtle: #7d909c;
+  --color-line: #c4d8e2;
+  --color-line-soft: #d3e2ea;
+  --color-accent: #1f7a99;
+  --color-accent-hover: #15637e;
+  --color-accent-contrast: #f8fbfd;
+  --color-accent-soft: rgba(31, 122, 153, 0.12);
+  --color-diff-added: #2a7d6a;
+  --color-diff-added-surface: #d9efe9;
+  --color-diff-removed: #c0473a;
+  --color-diff-removed-surface: #f6e2de;
+  --color-pass: #2a7d6a;
+  --color-pass-surface: #d9efe9;
+  --color-fail: #c0473a;
+  --color-fail-surface: #f6e2de;
+  --color-easy: #2a7d6a;
+  --color-easy-surface: #d9efe9;
+  --color-medium: #b07d1a;
+  --color-medium-surface: #f6ecd2;
+  --color-hard: #c0473a;
+  --color-hard-surface: #f6e2de;
+}
+
+/* Rose — warm light mauves, berry accent. */
+[data-theme='rose'] {
+  --color-surface: #f9f0f2;
+  --color-surface-raised: #fdf8f9;
+  --color-surface-sunken: #f0e0e4;
+  --color-fg: #3a2c30;
+  --color-fg-muted: #6e565d;
+  --color-fg-subtle: #a08089;
+  --color-line: #e6cdd4;
+  --color-line-soft: #eedae0;
+  --color-accent: #b14a72;
+  --color-accent-hover: #97395d;
+  --color-accent-contrast: #fdf8f9;
+  --color-accent-soft: rgba(177, 74, 114, 0.12);
+  --color-diff-added: #4a7c5f;
+  --color-diff-added-surface: #e3efe6;
+  --color-diff-removed: #c0473a;
+  --color-diff-removed-surface: #f7e1de;
+  --color-pass: #4a7c5f;
+  --color-pass-surface: #e3efe6;
+  --color-fail: #c0473a;
+  --color-fail-surface: #f7e1de;
+  --color-easy: #2f7d5e;
+  --color-easy-surface: #e3efe6;
+  --color-medium: #b07d1a;
+  --color-medium-surface: #f6ecd2;
+  --color-hard: #c0473a;
+  --color-hard-surface: #f7e1de;
+}
+
+/* Charcoal — warm dark browns, amber accent. */
+[data-theme='charcoal'] {
+  --color-surface: #211c16;
+  --color-surface-raised: #2a241c;
+  --color-surface-sunken: #181410;
+  --color-fg: #f0e6d2;
+  --color-fg-muted: #b6a98f;
+  --color-fg-subtle: #877c66;
+  --color-line: #3a3225;
+  --color-line-soft: #2f291f;
+  --color-accent: #e0975a;
+  --color-accent-hover: #ecaa72;
+  --color-accent-contrast: #211c16;
+  --color-accent-soft: rgba(224, 151, 90, 0.14);
+  --color-diff-added: #8fc06b;
+  --color-diff-added-surface: #243019;
+  --color-diff-removed: #e08a72;
+  --color-diff-removed-surface: #341f19;
+  --color-pass: #8fc06b;
+  --color-pass-surface: #243019;
+  --color-fail: #e08a72;
+  --color-fail-surface: #341f19;
+  --color-easy: #6cc08a;
+  --color-easy-surface: #1c2b20;
+  --color-medium: #e0b85e;
+  --color-medium-surface: #2e2716;
+  --color-hard: #e08a72;
+  --color-hard-surface: #341f19;
+}
+
+/* Midnight — cool dark slate-blues, sky accent. */
+[data-theme='midnight'] {
+  --color-surface: #161a22;
+  --color-surface-raised: #1e2430;
+  --color-surface-sunken: #11141a;
+  --color-fg: #e3e8f2;
+  --color-fg-muted: #a3acc0;
+  --color-fg-subtle: #6f7892;
+  --color-line: #2a3242;
+  --color-line-soft: #222938;
+  --color-accent: #6ea8fe;
+  --color-accent-hover: #8bbcff;
+  --color-accent-contrast: #11141a;
+  --color-accent-soft: rgba(110, 168, 254, 0.14);
+  --color-diff-added: #6dd49a;
+  --color-diff-added-surface: #15281f;
+  --color-diff-removed: #f0788c;
+  --color-diff-removed-surface: #2c1820;
+  --color-pass: #6dd49a;
+  --color-pass-surface: #15281f;
+  --color-fail: #f0788c;
+  --color-fail-surface: #2c1820;
+  --color-easy: #5fd0c0;
+  --color-easy-surface: #122723;
+  --color-medium: #e6c267;
+  --color-medium-surface: #2a2516;
+  --color-hard: #f0788c;
+  --color-hard-surface: #2c1820;
+}
+
+/* Grape — deep dark purples, violet accent. */
+[data-theme='grape'] {
+  --color-surface: #1c1726;
+  --color-surface-raised: #251e33;
+  --color-surface-sunken: #14101c;
+  --color-fg: #ece6f5;
+  --color-fg-muted: #b3a8c6;
+  --color-fg-subtle: #847a99;
+  --color-line: #352c47;
+  --color-line-soft: #2a2238;
+  --color-accent: #b07cf0;
+  --color-accent-hover: #c294ff;
+  --color-accent-contrast: #14101c;
+  --color-accent-soft: rgba(176, 124, 240, 0.16);
+  --color-diff-added: #74cf9a;
+  --color-diff-added-surface: #1a2a20;
+  --color-diff-removed: #f07a9c;
+  --color-diff-removed-surface: #2c1820;
+  --color-pass: #74cf9a;
+  --color-pass-surface: #1a2a20;
+  --color-fail: #f07a9c;
+  --color-fail-surface: #2c1820;
+  --color-easy: #5fd0c0;
+  --color-easy-surface: #122724;
+  --color-medium: #e6c267;
+  --color-medium-surface: #2a2516;
+  --color-hard: #f07a9c;
+  --color-hard-surface: #2c1820;
+}
+
+/* Map CSS variables to Tailwind color/font utilities (text-fg, bg-surface, …). */
+@theme inline {
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-surface-sunken: var(--color-surface-sunken);
+  --color-fg: var(--color-fg);
+  --color-fg-muted: var(--color-fg-muted);
+  --color-fg-subtle: var(--color-fg-subtle);
+  --color-line: var(--color-line);
+  --color-line-soft: var(--color-line-soft);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-contrast: var(--color-accent-contrast);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-diff-added: var(--color-diff-added);
+  --color-diff-added-surface: var(--color-diff-added-surface);
+  --color-diff-removed: var(--color-diff-removed);
+  --color-diff-removed-surface: var(--color-diff-removed-surface);
+  --color-pass: var(--color-pass);
+  --color-pass-surface: var(--color-pass-surface);
+  --color-fail: var(--color-fail);
+  --color-fail-surface: var(--color-fail-surface);
+  --color-easy: var(--color-easy);
+  --color-easy-surface: var(--color-easy-surface);
+  --color-medium: var(--color-medium);
+  --color-medium-surface: var(--color-medium-surface);
+  --color-hard: var(--color-hard);
+  --color-hard-surface: var(--color-hard-surface);
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+  --font-mono: var(--mono);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-surface);
+  color: var(--color-fg);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Editorial design-system classes (ported from the redesign mockup) ---- */
+.nc-serif {
+  font-family: var(--serif);
+}
+.nc-mono {
+  font-family: var(--mono);
+}
+
+.nc-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-fg-subtle);
+}
+
+.nc-head {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 20px 48px;
+  border-bottom: 1px solid var(--color-line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+.nc-wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-fg);
+  text-decoration: none;
+}
+.nc-wordmark .br {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.nc-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.nc-nav a {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--color-fg-subtle);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.nc-nav a:hover {
+  color: var(--color-fg-muted);
+}
+.nc-nav a.on {
+  color: var(--color-fg);
+}
+.nc-nav a.on::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin-top: 5px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+.nc-head-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-fg-subtle);
+}
+.nc-iconbtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-fg-muted);
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+.nc-iconbtn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.nc-diff {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.nc-diff.easy {
+  color: var(--color-easy);
+  background: var(--color-easy-surface);
+}
+.nc-diff.medium {
+  color: var(--color-medium);
+  background: var(--color-medium-surface);
+}
+.nc-diff.hard {
+  color: var(--color-hard);
+  background: var(--color-hard-surface);
+}
+
+.nc-tag {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-fg-muted);
+  background: var(--color-surface-sunken);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.nc-tag.mono {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.nc-check {
+  color: var(--color-pass);
+  font-size: 13px;
+}
+
+.nc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  display: inline-block;
+}
+.nc-dot.unseen {
+  background: color-mix(in srgb, var(--color-fg-subtle) 45%, transparent);
+}
+.nc-dot.weak {
+  background: var(--color-fail);
+}
+.nc-dot.learning {
+  background: var(--color-medium);
+}
+.nc-dot.mastered {
+  background: var(--color-pass);
+}
+
+.nc-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.nc-chip.unseen {
+  color: var(--color-fg-subtle);
+  background: var(--color-surface-sunken);
+}
+.nc-chip.weak {
+  color: var(--color-fail);
+  background: var(--color-fail-surface);
+}
+.nc-chip.learning {
+  color: var(--color-medium);
+  background: var(--color-medium-surface);
+}
+.nc-chip.mastered {
+  color: var(--color-pass);
+  background: var(--color-pass-surface);
+}
+
+.nc-bar {
+  height: 6px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--color-surface-sunken);
+  overflow: hidden;
+}
+.nc-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-accent);
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nc-bar.thin {
+  height: 4px;
+}
+
+.nc-card {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+
+a.nc-reset {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.nc-divide > * + * {
+  border-top: 1px solid var(--color-line-soft);
+}
+
+.nc-row-hover {
+  transition: background 0.12s;
+  border-radius: 8px;
+}
+.nc-row-hover:hover {
+  background: var(--color-accent-soft);
+}
+.nc-row-hover:hover .t {
+  color: var(--color-accent);
+}
+
+.nc-tile {
+  border: 1px solid var(--color-line);
+  border-radius: 11px;
+  background: var(--color-surface-raised);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 86px;
+}
+.nc-tile.empty {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--color-line);
+}
+
+.nc-resume:hover {
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+}
+
+/* ---- Accessibility ---- */
+
+/* Keyboard skip link: off-screen until focused, then pinned top-left. */
+.nc-skip {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 50;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.nc-skip:focus {
+  top: 8px;
+}
+
+/* A clear, theme-aware focus ring for keyboard users (mouse clicks stay clean). */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.nc-main:focus {
+  outline: none;
+}
+
+/* Map Tailwind Typography to theme tokens so Markdown (problem text + AI prose)
+   stays readable on every theme — the old dark:prose-invert never fired under the
+   data-theme system, leaving dark themes low-contrast. */
+.nc-prose {
+  --tw-prose-body: var(--color-fg-muted);
+  --tw-prose-headings: var(--color-fg);
+  --tw-prose-lead: var(--color-fg-muted);
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-bold: var(--color-fg);
+  --tw-prose-counters: var(--color-fg-subtle);
+  --tw-prose-bullets: var(--color-fg-subtle);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-quotes: var(--color-fg);
+  --tw-prose-quote-borders: var(--color-line);
+  --tw-prose-captions: var(--color-fg-subtle);
+  --tw-prose-th-borders: var(--color-line);
+  --tw-prose-td-borders: var(--color-line-soft);
+  color: var(--color-fg);
+}
+
+/* Mobile boundary: keep this in lockstep with the 768px ProblemDetail and
+   SkillsPage media queries so the whole app flips layout at one width. */
+@media (max-width: 767px) {
+  .nc-head {
+    padding: 16px 20px;
+    gap: 14px 18px;
+    flex-wrap: wrap;
+  }
+  .nc-nav {
+    gap: 18px;
+    order: 3;
+    width: 100%;
+  }
+  .nc-head-actions {
+    gap: 6px;
+  }
+  .nc-grouprow {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
