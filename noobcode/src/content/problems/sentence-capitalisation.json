@@ -1,0 +1,86 @@
+{
+  "slug": "sentence-capitalisation",
+  "title": "Sentence Capitalisation",
+  "order": 1,
+  "date": "2026-09-19",
+  "visible": true,
+  "difficulty": "easy",
+  "tags": [],
+  "patterns": [
+    "brute-force"
+  ],
+  "description": "Write a function that accepts a string.  The function should capitalize the first letter of each word in the string then return the capitalized string.",
+  "constraints": [],
+  "examples": [
+    {
+      "input": "a short sentence",
+      "output": "A Short Sentence"
+    },
+    {
+      "input": "look, it is working!",
+      "output": "Look, It Is Working!"
+    }
+  ],
+  "functionName": {
+    "python": "capitalize",
+    "javascript": "capitalize",
+    "typescript": "capitalize"
+  },
+  "starterCode": {
+    "python": "def capitalize(string):\n    # Return the capitalized string.\n    pass\n",
+    "javascript": "function capitalize(string) {\n  // Return the capitalized string.\n}\n",
+    "typescript": "function capitalize(string: string): string {\n  // Return the capitalized string.\n  return '';\n}\n"
+  },
+  "tests": [
+    {
+      "name": "capitalizes the first letter of each word in the string",
+      "args": [
+        "hi there, how is it going?"
+      ],
+      "expected": "Hi There, How Is It Going?"
+    },
+    {
+      "name": "capitalizes the first letter of each word in the string",
+      "args": [
+        "i love breakfast at bill miller bbq"
+      ],
+      "expected": "I Love Breakfast At Bill Miller Bbq"
+    }
+  ],
+  "solutions": [
+    {
+      "approachName": "Split and slice",
+      "summary": "Split the string into an array of words, capitalize the first letter of each word, and join the array back into a string.",
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "technique": {
+        "primaryPattern": "brute-force",
+        "optimal": true
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function capitalize(str: string): string { \n  return '';\n}"
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "function capitalize(str: string): string { \n  // initialize an empty array to store the words\n  \n  // split the string into an array of words and loop through them\n\n    // access first letter, capitalize it, and add it to the rest of the word\n\n    // push the capitalized word to the array\n\n  // join the array back into a string\n  return '';\n}\n\n// how slice works\n// const word = 'hello'\n// word.slice(1) // 'ello'"
+          },
+          {
+            "title": "Implement for loop",
+            "explanation": "",
+            "code": "function capitalize(str: string): string { \n  // initialize an empty array to store the words\n  const words: string[] = [];\n\n  // split the string into an array of words and loop through them\n  for (let word of str.split(' ')) {\n\n    // access first letter, capitalize it, and add it to the rest of the word\n\n    // push the capitalized word to the array\n  }\n  \n  // join the array back into a string\n  return '';\n}\n\n// how slice works\n// const word = 'hello'\n// word.slice(1) // 'ello'"
+          },
+          {
+            "title": "Capitalize letter",
+            "explanation": "",
+            "code": "function capitalize(str: string): string { \n  // initialize an empty array to store the words\n  const words: string[] = [];\n\n  // split the string into an array of words and loop through them\n  for (let word of str.split(' ')) {\n\n    // access first letter, capitalize it, and add it to the rest of the word\n    const capitalized = word[0].toUpperCase() + word.slice(1);\n\n    // push the capitalized word to the array\n    words.push(capitalized);\n  }\n  \n  // join the array back into a string\n  return words.join(' ');\n}\n\n// how slice works\n// const word = 'hello'\n// word.slice(1) // 'ello'"
+          }
+        ]
+      }
+    }
+  ]
+}
