@@ -1,0 +1,122 @@
+{
+  "slug": "fibonacci",
+  "title": "Fibonacci",
+  "order": 1,
+  "date": "2026-09-26",
+  "visible": true,
+  "difficulty": "easy",
+  "tags": [],
+  "patterns": [
+    "brute-force", "recursion", "memoization"
+  ],
+  "description": "Print out the n-th entry in the fibonacci series. The fibonacci series is an ordering of numbers where each number is the sum of the preceeding two. \n For example, the sequence [0, 1, 1, 2, 3, 5, 8, 13, 21, 34] forms the first ten entries of the fibonacci series.",
+  "constraints": [],
+  "examples": [
+    {
+      "input": "4",
+      "output": "3"
+    },
+    {
+      "input": "9",
+      "output": "34"
+    }
+  ],
+  "functionName": {
+    "python": "fib",
+    "javascript": "fib",
+    "typescript": "fib"
+  },
+  "starterCode": {
+    "python": "def fib(n):\n",
+    "javascript": "function fib() {\n}\n",
+    "typescript": "function fib(n: number): number {\n}"
+  },
+  "tests": [
+    {
+      "name": "calculates correct fib value for 1",
+      "args": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "name": "calculates correct fib value for 3",
+      "args": [
+        3
+      ],
+      "expected": 2
+    },
+    {
+      "name": "calculates correct fib value for 39",
+      "args": [
+        39
+      ],
+      "expected": 63245986
+    }
+  ],
+  "solutions": [
+    {
+      "approachName": "Iterative",
+      "summary": "Form the fibonacci sequence first, then return the number",
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "technique": {
+        "primaryPattern": "brute-force",
+        "optimal": false
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function fib(n: number): number {\n  return 0;\n}\n\n// understand the problem\n\n// form the fibonacci sequence first\n// loop through n integers, adding preceeding 2 items to get the new item\n\n// runtime complexity: linear\n// only 1 for loop, start at fixed number and iterate until we reach the answer\n\n// not hte most optimal approach, since we need to form the intermediate items first before we can get to the answer we want.\n// easier to crash if n is too large"
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "function fib(n: number): number {\n\n  // initialise a results array\n  const results = [0,1];\n\n  // write a for loop to form the first n items in teh fib series\n    // last item\n    // second last item\n    // current item\n    \n  return results[n];\n}\n\n// understand the problem\n\n// form the fibonacci sequence first\n// loop through n integers, adding preceeding 2 items to get the new item\n\n// runtime complexity: linear\n// only 1 for loop, start at fixed number and iterate until we reach the answer\n\n// not hte most optimal approach, since we need to form the intermediate items first before we can get to the answer we want.\n// easier to crash if n is too large"
+          },
+          {
+            "title": "Form the fib series",
+            "explanation": "",
+            "code": "function fib(n: number): number {\n\n  // initialise a results array\n  const results = [0,1];\n\n  // write a for loop to form the first n items in teh fib series\n  for( let i=2; i<= n; i++ ){\n    // last item\n    const a = results[i-1];\n    // second last item\n    const b = results[i-2]\n    // current item\n    results.push(a+b)\n  }\n    \n  return results[n];\n}\n\n// understand the problem\n\n// form the fibonacci sequence first\n// loop through n integers, adding preceeding 2 items to get the new item\n\n// runtime complexity: linear\n// only 1 for loop, start at fixed number and iterate until we reach the answer\n\n// not hte most optimal approach, since we need to form the intermediate items first before we can get to the answer we want.\n// easier to crash if n is too large"
+          }
+        ]
+      }
+    },
+    {
+      "approachName": "Recursive and memoised",
+      "summary": "Use a recursive function with memoization to calculate the fibonacci number efficiently",
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "technique": {
+        "primaryPattern": "memoization",
+        "optimal": true
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function fib(n: number): number {\n  return 0;\n}\n\n// understand the problem\n\n//                          fib(5)\n//                     /               \\ \n//               fib(4)                 fib(3)\n//              /      \\                   / \\\n//        fib(3)        fib(2)        fib(2) fib(1)\n//         / \\           / \\           / \\\n//    fib(2) fib(1) fib(1) fib(0) fib(1) fib(0)\n//      / \\\n// fib(1) fib(0)\n\n// fib(4) -> 8 calls to fib function \n// fib(5) -> 15 calls to fib function\n// fib(6) -> 27 calls to fib function\n// exponential time\n\n// notice fib(3), fib(2), fib(1) repeaqtedly being called\n// adds to complexity\n// use memoization to store results of previous calls to reduce complexity\n\n// memoization\n// store arugments of each function call along with the result\n// if function is called again with the same arguments,\n// return the precomputed result rather than running the function again\n\n// function memoise(fn) {\n//   const cache = {};\n//   return function(...args) {   // ...args simply means consider all arguments passed to the function\n//     if (cache[args]) {         // has calculated before\n//       return cache[args];\n//     }\n//     const result = fn(...args); // if never calcualted before, calculate and store in cache\n//     cache[args] = result;\n//     return result;\n//   };\n// }"
+          },
+          {
+            "title": "Recursive function",
+            "explanation": "",
+            "code": "function fib(n: number): number {\n  if(n < 2) {\n    return n;\n  }\n  return fib(n - 1) + fib(n - 2);\n}\n\n// understand the problem\n\n//                          fib(5)\n//                     /               \\ \n//               fib(4)                 fib(3)\n//              /      \\                   / \\\n//        fib(3)        fib(2)        fib(2) fib(1)\n//         / \\           / \\           / \\\n//    fib(2) fib(1) fib(1) fib(0) fib(1) fib(0)\n//      / \\\n// fib(1) fib(0)\n\n// fib(4) -> 8 calls to fib function \n// fib(5) -> 15 calls to fib function\n// fib(6) -> 27 calls to fib function\n// exponential time\n\n// notice fib(3), fib(2), fib(1) repeaqtedly being called\n// adds to complexity\n// use memoization to store results of previous calls to reduce complexity\n\n// memoization\n// store arugments of each function call along with the result\n// if function is called again with the same arguments,\n// return the precomputed result rather than running the function again\n\n// function memoise(fn) {\n//   const cache = {};\n//   return function(...args) {   // ...args simply means consider all arguments passed to the function\n//     if (cache[args]) {         // has calculated before\n//       return cache[args];\n//     }\n//     const result = fn(...args); // if never calcualted before, calculate and store in cache\n//     cache[args] = result;\n//     return result;\n//   };\n// }"
+          },
+          {
+            "title": "Helper memoise function",
+            "explanation": "",
+            "code": "function memoise(fn: MemoisedFunction) {\n  const cache: CacheType = {};\n  return function(...args: number[]) {   \n    const key = args.join(\",\");\n    if (key in cache) {         // has calculated before\n      return cache[key];\n    }\n    const result = fn(...args); // if never calcualted before, calculate and store in cache\n    cache[key] = result;\n    return result;\n  };\n}\n\nfunction fib(n: number): number {\n  if(n < 2) {\n    return n;\n  }\n  return fib(n - 1) + fib(n - 2);\n}\n\ninterface MemoisedFunction {\n  (...args: number[]): number;\n}\n\ntype CacheType = Record<string, number>;\n\n// understand the problem\n\n//                          fib(5)\n//                     /               \\ \n//               fib(4)                 fib(3)\n//              /      \\                   / \\\n//        fib(3)        fib(2)        fib(2) fib(1)\n//         / \\           / \\           / \\\n//    fib(2) fib(1) fib(1) fib(0) fib(1) fib(0)\n//      / \\\n// fib(1) fib(0)\n\n// fib(4) -> 8 calls to fib function \n// fib(5) -> 15 calls to fib function\n// fib(6) -> 27 calls to fib function\n// exponential time\n\n// notice fib(3), fib(2), fib(1) repeaqtedly being called\n// adds to complexity\n// use memoization to store results of previous calls to reduce complexity\n\n// memoization\n// store arugments of each function call along with the result\n// if function is called again with the same arguments,\n// return the precomputed result rather than running the function again\n\n// function memoise(fn) {\n//   const cache = {};\n//   return function(...args) {   // ...args simply means consider all arguments passed to the function\n//     if (cache[args]) {         // has calculated before\n//       return cache[args];\n//     }\n//     const result = fn(...args); // if never calcualted before, calculate and store in cache\n//     cache[args] = result;\n//     return result;\n//   };\n// }"
+          },
+          {
+            "title": "Apply memoisation",
+            "explanation": "",
+            "code": "function memoise(fn: MemoisedFunction) {\n  const cache: CacheType = {};\n  return function(...args: number[]) {   \n    const key = args.join(\",\");\n    if (key in cache) {         // has calculated before\n      return cache[key];\n    }\n    const result = fn(...args); // if never calcualted before, calculate and store in cache\n    cache[key] = result;\n    return result;\n  };\n}\nfunction slowFib(n: number): number {\n  if(n < 2) {\n    return n;\n  }\n  return fib(n - 1) + fib(n - 2); // this still calls the memoised version\n}\n\nconst fib: MemoisedFunction = memoise(slowFib);\n\ninterface MemoisedFunction {\n  (...args: number[]): number;\n}\n\ntype CacheType = Record<string, number>;\n\n// understand the problem\n\n//                          fib(5)\n//                     /               \\ \n//               fib(4)                 fib(3)\n//              /      \\                   / \\\n//        fib(3)        fib(2)        fib(2) fib(1)\n//         / \\           / \\           / \\\n//    fib(2) fib(1) fib(1) fib(0) fib(1) fib(0)\n//      / \\\n// fib(1) fib(0)\n\n// fib(4) -> 8 calls to fib function \n// fib(5) -> 15 calls to fib function\n// fib(6) -> 27 calls to fib function\n// exponential time\n\n// notice fib(3), fib(2), fib(1) repeaqtedly being called\n// adds to complexity\n// use memoization to store results of previous calls to reduce complexity\n\n// memoization\n// store arugments of each function call along with the result\n// if function is called again with the same arguments,\n// return the precomputed result rather than running the function again\n\n// function memoise(fn) {\n//   const cache = {};\n//   return function(...args) {   // ...args simply means consider all arguments passed to the function\n//     if (cache[args]) {         // has calculated before\n//       return cache[args];\n//     }\n//     const result = fn(...args); // if never calcualted before, calculate and store in cache\n//     cache[args] = result;\n//     return result;\n//   };\n// }"
+          }
+        ]
+      }
+    }
+  ]
+}
