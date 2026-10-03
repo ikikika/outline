@@ -1,0 +1,403 @@
+{
+  "slug": "insertion-sort",
+  "title": "Insertion Sort",
+  "order": 1,
+  "date": "2026-10-04",
+  "visible": true,
+  "difficulty": "easy",
+  "tags": [],
+  "patterns": [
+    "two-pointers",
+    "sorting"
+  ],
+  "description": "Implement the insertion sort algorithm to sort an array of numbers in ascending order.",
+  "constraints": [],
+  "examples": [
+    {
+      "input": "[5, 3, 8, 4, 2]",
+      "output": "[2, 3, 4, 5, 8]"
+    },
+    {
+      "input": "[1, 2, 3, 4, 5]",
+      "output": "[1, 2, 3, 4, 5]"
+    },
+    {
+      "input": "[10, 9, 8, 7]",
+      "output": "[7, 8, 9, 10]"
+    }
+  ],
+  "functionName": {
+    "python": "insertion_sort",
+    "javascript": "insertionSort",
+    "typescript": "insertionSort"
+  },
+  "starterCode": {
+    "python": "def insertion_sort(arr):\n    return arr\n",
+    "javascript": "function insertionSort(arr) {\n  return arr;\n}\n",
+    "typescript": "function insertionSort(arr: number[]): number[] {\n  return arr;\n}\n"
+  },
+  "tests": [
+    {
+      "name": "Sort [5, 3, 8, 4, 2]",
+      "args": [
+        [
+          5,
+          3,
+          8,
+          4,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        3,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "name": "Sort [1, 2, 3, 4, 5]",
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Sort [10, 9, 8, 7]",
+      "args": [
+        [
+          10,
+          9,
+          8,
+          7
+        ]
+      ],
+      "expected": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "Sort [3, 1, 4, 1, 5, 9, 2, 6, 5]",
+      "args": [
+        [
+          3,
+          1,
+          4,
+          1,
+          5,
+          9,
+          2,
+          6,
+          5
+        ]
+      ],
+      "expected": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5,
+        5,
+        6,
+        9
+      ]
+    },
+    {
+      "name": "Sort [-822, 548, 309, -122, -134, 718, -829, 395, -597, -812, 53, 952, 472, 523, 435, 572, 26, -744, 680, -99, 1, -259, -635, 854, 563, 288, -195, 646, 91, -113, -99, -546, -816, 109, 776, -873, 717, 656, -447, 263, -670, 516, 401, -291, -865, 942, -109, 787, 356, 557, 520, -611, -272, -67, -4, -913, 93, -692, 487, 366, 845, 490, -267, 935, -178, -349, 811, -259, -848, -61, 592, -621, -74, -741, 373, -49, -340, -546, 129, 340, 881, -126, -679, 666, 260, 401, -806, -375, 536, 665, -130, 610, 684, -225, 797, -424, -521, 365, 274, -721]",
+      "args": [
+        [
+          -822,
+          548,
+          309,
+          -122,
+          -134,
+          718,
+          -829,
+          395,
+          -597,
+          -812,
+          53,
+          952,
+          472,
+          523,
+          435,
+          572,
+          26,
+          -744,
+          680,
+          -99,
+          1,
+          -259,
+          -635,
+          854,
+          563,
+          288,
+          -195,
+          646,
+          91,
+          -113,
+          -99,
+          -546,
+          -816,
+          109,
+          776,
+          -873,
+          717,
+          656,
+          -447,
+          263,
+          -670,
+          516,
+          401,
+          -291,
+          -865,
+          942,
+          -109,
+          787,
+          356,
+          557,
+          520,
+          -611,
+          -272,
+          -67,
+          -4,
+          -913,
+          93,
+          -692,
+          487,
+          366,
+          845,
+          490,
+          -267,
+          935,
+          -178,
+          -349,
+          811,
+          -259,
+          -848,
+          -61,
+          592,
+          -621,
+          -74,
+          -741,
+          373,
+          -49,
+          -340,
+          -546,
+          129,
+          340,
+          881,
+          -126,
+          -679,
+          666,
+          260,
+          401,
+          -806,
+          -375,
+          536,
+          665,
+          -130,
+          610,
+          684,
+          -225,
+          797,
+          -424,
+          -521,
+          365,
+          274,
+          -721
+        ]
+      ],
+      "expected": [
+        -913,
+        -873,
+        -865,
+        -848,
+        -829,
+        -822,
+        -816,
+        -812,
+        -806,
+        -744,
+        -741,
+        -721,
+        -692,
+        -679,
+        -670,
+        -635,
+        -621,
+        -611,
+        -597,
+        -546,
+        -546,
+        -521,
+        -447,
+        -424,
+        -375,
+        -349,
+        -340,
+        -291,
+        -272,
+        -267,
+        -259,
+        -259,
+        -225,
+        -195,
+        -178,
+        -134,
+        -130,
+        -126,
+        -122,
+        -113,
+        -109,
+        -99,
+        -99,
+        -74,
+        -67,
+        -61,
+        -49,
+        -4,
+        1,
+        26,
+        53,
+        91,
+        93,
+        109,
+        129,
+        260,
+        263,
+        274,
+        288,
+        309,
+        340,
+        356,
+        365,
+        366,
+        373,
+        395,
+        401,
+        401,
+        435,
+        472,
+        487,
+        490,
+        516,
+        520,
+        523,
+        536,
+        548,
+        557,
+        563,
+        572,
+        592,
+        610,
+        646,
+        656,
+        665,
+        666,
+        680,
+        684,
+        717,
+        718,
+        776,
+        787,
+        797,
+        811,
+        845,
+        854,
+        881,
+        935,
+        942,
+        952
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "approachName": "Insertion Sort by Shifting",
+      "summary": "Build a sorted prefix one element at a time. For each unsorted element, scan backward through the prefix, shift larger elements one position right, and insert the element into the gap.",
+      "timeComplexity": "O(n^2)",
+      "spaceComplexity": "O(1)",
+      "technique": {
+        "primaryPattern": "two-pointers",
+        "optimal": false
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function insertionSort(arr: number[]): number[] { \n  return [];\n}"
+          },
+          {
+            "title": "Understand the problem",
+            "explanation": "",
+            "code": "function insertionSort(arr: number[]): number[] { \n  return [];\n}\n\n// The insertion sort algorithm works by building a sorted portion of the array one element at a time.\n// It repeatedly takes the next element from the unsorted portion and inserts it into the correct position in the sorted portion.\n// This process continues until all elements are in the sorted portion, resulting in a fully sorted array."
+          },
+          {
+            "title": "Analyse an example",
+            "explanation": "",
+            "code": "function insertionSort(arr: number[]): number[] { \n  return [];\n}\n\n// The insertion sort algorithm works by building a sorted portion of the array one element at a time.\n// It repeatedly takes the next element from the unsorted portion and inserts it into the correct position in the sorted portion.\n// This process continues until all elements are in the sorted portion, resulting in a fully sorted array.\n\n// analyse an example\n// consider the array [5, 3, 8, 4, 2]\n// n = 5\n\n// start with the second element (i = 1) as first element is considered sorted\n\n// first pass \n// i = 1, \n// compare arr[1] (3) with arr[0] (5), since 3 < 5, swap 3 and 5\n// array becomes [3, 5, 8, 4, 2]\n"
+          },
+          {
+            "title": "Second pass",
+            "explanation": "",
+            "code": "function insertionSort(arr: number[]): number[] { \n  return [];\n}\n\n// The insertion sort algorithm works by building a sorted portion of the array one element at a time.\n// It repeatedly takes the next element from the unsorted portion and inserts it into the correct position in the sorted portion.\n// This process continues until all elements are in the sorted portion, resulting in a fully sorted array.\n\n// analyse an example\n// consider the array [5, 3, 8, 4, 2]\n// n = 5\n\n// start with the second element (i = 1) as first element is considered sorted\n\n// first pass \n// i = 1, \n// compare arr[1] (3) with arr[0] (5), since 3 < 5, swap 3 and 5\n// array becomes [3, 5, 8, 4, 2]\n\n// second pass\n// i = 2, compare arr[2] (8) with arr[1] (5)\n// since 8 > 5, no shifting is needed, \n// array remains [3, 5, 8, 4, 2]"
+          },
+          {
+            "title": "Third pass",
+            "explanation": "",
+            "code": "function insertionSort(arr: number[]): number[] { \n  return [];\n}\n\n// The insertion sort algorithm works by building a sorted portion of the array one element at a time.\n// It repeatedly takes the next element from the unsorted portion and inserts it into the correct position in the sorted portion.\n// This process continues until all elements are in the sorted portion, resulting in a fully sorted array.\n\n// analyse an example\n// consider the array [5, 3, 8, 4, 2]\n// n = 5\n\n// start with the second element (i = 1) as first element is considered sorted\n\n// first pass \n// i = 1, \n// compare arr[1] (3) with arr[0] (5), since 3 < 5, swap 3 and 5\n// array becomes [3, 5, 8, 4, 2]\n\n// second pass\n// i = 2, compare arr[2] (8) with arr[1] (5)\n// since 8 > 5, no shifting is needed, \n// array remains [3, 5, 8, 4, 2]\n\n// third pass\n// i = 3, \n// compare arr[3] (4) with arr[2] (8)\n//  since 4 < 8, swap 4 and 8\n//  array becomes [3, 5, 4, 8, 2]\n// compare 4 with arr[1] (5)\n//  since 4 < 5, swap 4 and 5\n//  array becomes [3, 4, 5, 8, 2]\n// compare 4 with arr[0] (3)\n//  since 4 > 3, insert 4 at position 1\n//  array remains [3, 4, 5, 8, 2]"
+          },
+          {
+            "title": "Fourth pass",
+            "explanation": "",
+            "code": "function insertionSort(arr: number[]): number[] { \n  return [];\n}\n\n// The insertion sort algorithm works by building a sorted portion of the array one element at a time.\n// It repeatedly takes the next element from the unsorted portion and inserts it into the correct position in the sorted portion.\n// This process continues until all elements are in the sorted portion, resulting in a fully sorted array.\n\n// analyse an example\n// consider the array [5, 3, 8, 4, 2]\n// n = 5\n\n// start with the second element (i = 1) as first element is considered sorted\n\n// first pass \n// i = 1, \n// compare arr[1] (3) with arr[0] (5), since 3 < 5, swap 3 and 5\n// array becomes [3, 5, 8, 4, 2]\n\n// second pass\n// i = 2, compare arr[2] (8) with arr[1] (5)\n// since 8 > 5, no shifting is needed, \n// array remains [3, 5, 8, 4, 2]\n\n// third pass\n// i = 3, \n// compare arr[3] (4) with arr[2] (8)\n//  since 4 < 8, swap 4 and 8\n//  array becomes [3, 5, 4, 8, 2]\n// compare 4 with arr[1] (5)\n//  since 4 < 5, swap 4 and 5\n//  array becomes [3, 4, 5, 8, 2]\n// compare 4 with arr[0] (3)\n//  since 4 > 3, insert 4 at position 1\n//  array remains [3, 4, 5, 8, 2]\n\n// fourth pass\n// i = 4, \n// compare arr[4] (2) with arr[3] (8)\n//  since 2 < 8, swap 2 and 8\n//  array becomes [3, 4, 5, 2, 8]\n// compare 2 with arr[2] (5)\n//  since 2 < 5, swap 2 and 5\n//  array becomes [3, 4, 2, 5, 8]\n// compare 2 with arr[1] (4)\n//  since 2 < 4, swap 2 and 4\n//  array becomes [3, 2, 4, 5, 8]\n// compare 2 with arr[0] (3)\n//  since 2 < 3, swap 2 and 3\n//  array becomes [2, 3, 4, 5, 8]"
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "function insertionSort(arr: number[]): number[] {\n  // outer loop starting from second element (i = 1)\n\n    // save current element \n    // set j to the index of the last element in the sorted portion (i - 1)\n\n    // use a while loop for the inner loop as unknown number of swaps may be needed,\n    // j should be nonnegative to ensure we don't go out of bounds while shifting elements\n    // value at index j is compared with current to determine if shifting is needed\n\n      // reduce j by 1 after each swap to continue checking the previous elements in the sorted portion, scan backward\n\n    // place the current element in its correct position\n    // if no shifts occurred, the current element is already in the correct position at i\n    // if shifts occured, current element moved to j + 1\n\n  return arr;\n}\n\n// The insertion sort algorithm works by building a sorted portion of the array one element at a time.\n// It repeatedly takes the next element from the unsorted portion and inserts it into the correct position in the sorted portion.\n// This process continues until all elements are in the sorted portion, resulting in a fully sorted array.\n\n// analyse an example\n// consider the array [5, 3, 8, 4, 2]\n// n = 5\n\n// start with the second element (i = 1) as first element is considered sorted\n\n// first pass\n// i = 1,\n// compare arr[1] (3) with arr[0] (5), since 3 < 5, swap 3 and 5\n// array becomes [3, 5, 8, 4, 2]\n\n// second pass\n// i = 2, compare arr[2] (8) with arr[1] (5)\n// since 8 > 5, no shifting is needed,\n// array remains [3, 5, 8, 4, 2]\n\n// third pass\n// i = 3,\n// compare arr[3] (4) with arr[2] (8)\n//  since 4 < 8, swap 4 and 8\n//  array becomes [3, 5, 4, 8, 2]\n// compare 4 with arr[1] (5)\n//  since 4 < 5, swap 4 and 5\n//  array becomes [3, 4, 5, 8, 2]\n// compare 4 with arr[0] (3)\n//  since 4 > 3, insert 4 at position 1\n//  array remains [3, 4, 5, 8, 2]\n\n// fourth pass\n// i = 4,\n// compare arr[4] (2) with arr[3] (8)\n//  since 2 < 8, swap 2 and 8\n//  array becomes [3, 4, 5, 2, 8]\n// compare 2 with arr[2] (5)\n//  since 2 < 5, swap 2 and 5\n//  array becomes [3, 4, 2, 5, 8]\n// compare 2 with arr[1] (4)\n//  since 2 < 4, swap 2 and 4\n//  array becomes [3, 2, 4, 5, 8]\n// compare 2 with arr[0] (3)\n//  since 2 < 3, swap 2 and 3\n//  array becomes [2, 3, 4, 5, 8]\n"
+          },
+          {
+            "title": "Outer loop",
+            "explanation": "",
+            "code": "function insertionSort(arr: number[]): number[] {\n  // outer loop starting from second element (i = 1)\n  for (let i = 1; i < arr.length; i++) {\n\n    // save current element \n    // set j to the index of the last element in the sorted portion (i - 1)\n    let current = arr[i];\n    let j = i - 1;\n\n    // use a while loop for the inner loop as unknown number of swaps may be needed,\n    // j should be nonnegative to ensure we don't go out of bounds while shifting elements\n    // value at index j is compared with current to determine if shifting is needed\n\n      // reduce j by 1 after each swap to continue checking the previous elements in the sorted portion, scan backward\n\n    // place the current element in its correct position\n    // if no shifts occurred, the current element is already in the correct position at i\n    // if shifts occured, current element moved to j + 1\n\n  }\n  return arr;\n}\n\n// The insertion sort algorithm works by building a sorted portion of the array one element at a time.\n// It repeatedly takes the next element from the unsorted portion and inserts it into the correct position in the sorted portion.\n// This process continues until all elements are in the sorted portion, resulting in a fully sorted array.\n\n// analyse an example\n// consider the array [5, 3, 8, 4, 2]\n// n = 5\n\n// start with the second element (i = 1) as first element is considered sorted\n\n// first pass\n// i = 1,\n// compare arr[1] (3) with arr[0] (5), since 3 < 5, swap 3 and 5\n// array becomes [3, 5, 8, 4, 2]\n\n// second pass\n// i = 2, compare arr[2] (8) with arr[1] (5)\n// since 8 > 5, no shifting is needed,\n// array remains [3, 5, 8, 4, 2]\n\n// third pass\n// i = 3,\n// compare arr[3] (4) with arr[2] (8)\n//  since 4 < 8, swap 4 and 8\n//  array becomes [3, 5, 4, 8, 2]\n// compare 4 with arr[1] (5)\n//  since 4 < 5, swap 4 and 5\n//  array becomes [3, 4, 5, 8, 2]\n// compare 4 with arr[0] (3)\n//  since 4 > 3, insert 4 at position 1\n//  array remains [3, 4, 5, 8, 2]\n\n// fourth pass\n// i = 4,\n// compare arr[4] (2) with arr[3] (8)\n//  since 2 < 8, swap 2 and 8\n//  array becomes [3, 4, 5, 2, 8]\n// compare 2 with arr[2] (5)\n//  since 2 < 5, swap 2 and 5\n//  array becomes [3, 4, 2, 5, 8]\n// compare 2 with arr[1] (4)\n//  since 2 < 4, swap 2 and 4\n//  array becomes [3, 2, 4, 5, 8]\n// compare 2 with arr[0] (3)\n//  since 2 < 3, swap 2 and 3\n//  array becomes [2, 3, 4, 5, 8]\n"
+          },
+          {
+            "title": "Inner loop",
+            "explanation": "",
+            "code": "function insertionSort(arr: number[]): number[] {\n  // outer loop starting from second element (i = 1)\n  for (let i = 1; i < arr.length; i++) {\n\n    // save current element \n    // set j to the index of the last element in the sorted portion (i - 1)\n    let current = arr[i];\n    let j = i - 1;\n\n    // use a while loop for the inner loop as unknown number of swaps may be needed,\n    // j should be nonnegative to ensure we don't go out of bounds while shifting elements\n    // value at index j is compared with current to determine if shifting is needed\n    while (j >= 0 && arr[j] > current) {\n\n      // reduce j by 1 after each swap to continue checking the previous elements in the sorted portion, scan backward\n    }\n\n    // place the current element in its correct position\n    // if no shifts occurred, the current element is already in the correct position at i\n    // if shifts occured, current element moved to j + 1\n\n  }\n  return arr;\n}\n\n// The insertion sort algorithm works by building a sorted portion of the array one element at a time.\n// It repeatedly takes the next element from the unsorted portion and inserts it into the correct position in the sorted portion.\n// This process continues until all elements are in the sorted portion, resulting in a fully sorted array.\n\n// analyse an example\n// consider the array [5, 3, 8, 4, 2]\n// n = 5\n\n// start with the second element (i = 1) as first element is considered sorted\n\n// first pass\n// i = 1,\n// compare arr[1] (3) with arr[0] (5), since 3 < 5, swap 3 and 5\n// array becomes [3, 5, 8, 4, 2]\n\n// second pass\n// i = 2, compare arr[2] (8) with arr[1] (5)\n// since 8 > 5, no shifting is needed,\n// array remains [3, 5, 8, 4, 2]\n\n// third pass\n// i = 3,\n// compare arr[3] (4) with arr[2] (8)\n//  since 4 < 8, swap 4 and 8\n//  array becomes [3, 5, 4, 8, 2]\n// compare 4 with arr[1] (5)\n//  since 4 < 5, swap 4 and 5\n//  array becomes [3, 4, 5, 8, 2]\n// compare 4 with arr[0] (3)\n//  since 4 > 3, insert 4 at position 1\n//  array remains [3, 4, 5, 8, 2]\n\n// fourth pass\n// i = 4,\n// compare arr[4] (2) with arr[3] (8)\n//  since 2 < 8, swap 2 and 8\n//  array becomes [3, 4, 5, 2, 8]\n// compare 2 with arr[2] (5)\n//  since 2 < 5, swap 2 and 5\n//  array becomes [3, 4, 2, 5, 8]\n// compare 2 with arr[1] (4)\n//  since 2 < 4, swap 2 and 4\n//  array becomes [3, 2, 4, 5, 8]\n// compare 2 with arr[0] (3)\n//  since 2 < 3, swap 2 and 3\n//  array becomes [2, 3, 4, 5, 8]\n"
+          },
+          {
+            "title": "Shift element",
+            "explanation": "",
+            "code": "function insertionSort(arr: number[]): number[] {\n  // outer loop starting from second element (i = 1)\n  for (let i = 1; i < arr.length; i++) {\n\n    // save current element \n    // set j to the index of the last element in the sorted portion (i - 1)\n    let current = arr[i];\n    let j = i - 1;\n\n    // use a while loop for the inner loop as unknown number of swaps may be needed,\n    // j should be nonnegative to ensure we don't go out of bounds while shifting elements\n    // value at index j is compared with current to determine if shifting is needed\n    while (j >= 0 && arr[j] > current) {\n      arr[j + 1] = arr[j];\n      // reduce j by 1 after each swap to continue checking the previous elements in the sorted portion, scan backward\n      j--;\n    }\n\n    // place the current element in its correct position\n    // if no shifts occurred, the current element is already in the correct position at i\n    // if shifts occured, current element moved to j + 1\n\n  }\n  return arr;\n}\n\n// The insertion sort algorithm works by building a sorted portion of the array one element at a time.\n// It repeatedly takes the next element from the unsorted portion and inserts it into the correct position in the sorted portion.\n// This process continues until all elements are in the sorted portion, resulting in a fully sorted array.\n\n// analyse an example\n// consider the array [5, 3, 8, 4, 2]\n// n = 5\n\n// start with the second element (i = 1) as first element is considered sorted\n\n// first pass\n// i = 1,\n// compare arr[1] (3) with arr[0] (5), since 3 < 5, swap 3 and 5\n// array becomes [3, 5, 8, 4, 2]\n\n// second pass\n// i = 2, compare arr[2] (8) with arr[1] (5)\n// since 8 > 5, no shifting is needed,\n// array remains [3, 5, 8, 4, 2]\n\n// third pass\n// i = 3,\n// compare arr[3] (4) with arr[2] (8)\n//  since 4 < 8, swap 4 and 8\n//  array becomes [3, 5, 4, 8, 2]\n// compare 4 with arr[1] (5)\n//  since 4 < 5, swap 4 and 5\n//  array becomes [3, 4, 5, 8, 2]\n// compare 4 with arr[0] (3)\n//  since 4 > 3, insert 4 at position 1\n//  array remains [3, 4, 5, 8, 2]\n\n// fourth pass\n// i = 4,\n// compare arr[4] (2) with arr[3] (8)\n//  since 2 < 8, swap 2 and 8\n//  array becomes [3, 4, 5, 2, 8]\n// compare 2 with arr[2] (5)\n//  since 2 < 5, swap 2 and 5\n//  array becomes [3, 4, 2, 5, 8]\n// compare 2 with arr[1] (4)\n//  since 2 < 4, swap 2 and 4\n//  array becomes [3, 2, 4, 5, 8]\n// compare 2 with arr[0] (3)\n//  since 2 < 3, swap 2 and 3\n//  array becomes [2, 3, 4, 5, 8]\n"
+          },
+          {
+            "title": "Place element",
+            "explanation": "",
+            "code": "function insertionSort(arr: number[]): number[] {\n  // outer loop starting from second element (i = 1)\n  for (let i = 1; i < arr.length; i++) {\n\n    // save current element \n    // set j to the index of the last element in the sorted portion (i - 1)\n    let current = arr[i];\n    let j = i - 1;\n\n    // use a while loop for the inner loop as unknown number of swaps may be needed,\n    // j should be nonnegative to ensure we don't go out of bounds while shifting elements\n    // value at index j is compared with current to determine if shifting is needed\n    while (j >= 0 && arr[j] > current) {\n      arr[j + 1] = arr[j];\n      // reduce j by 1 after each swap to continue checking the previous elements in the sorted portion, scan backward\n      j--;\n    }\n\n    // place the current element in its correct position\n    // if no shifts occurred, the current element is already in the correct position at i\n    // if shifts occured, current element moved to j + 1\n    arr[j + 1] = current;\n\n  }\n  return arr;\n}\n\n// The insertion sort algorithm works by building a sorted portion of the array one element at a time.\n// It repeatedly takes the next element from the unsorted portion and inserts it into the correct position in the sorted portion.\n// This process continues until all elements are in the sorted portion, resulting in a fully sorted array.\n\n// analyse an example\n// consider the array [5, 3, 8, 4, 2]\n// n = 5\n\n// start with the second element (i = 1) as first element is considered sorted\n\n// first pass\n// i = 1,\n// compare arr[1] (3) with arr[0] (5), since 3 < 5, swap 3 and 5\n// array becomes [3, 5, 8, 4, 2]\n\n// second pass\n// i = 2, compare arr[2] (8) with arr[1] (5)\n// since 8 > 5, no shifting is needed,\n// array remains [3, 5, 8, 4, 2]\n\n// third pass\n// i = 3,\n// compare arr[3] (4) with arr[2] (8)\n//  since 4 < 8, swap 4 and 8\n//  array becomes [3, 5, 4, 8, 2]\n// compare 4 with arr[1] (5)\n//  since 4 < 5, swap 4 and 5\n//  array becomes [3, 4, 5, 8, 2]\n// compare 4 with arr[0] (3)\n//  since 4 > 3, insert 4 at position 1\n//  array remains [3, 4, 5, 8, 2]\n\n// fourth pass\n// i = 4,\n// compare arr[4] (2) with arr[3] (8)\n//  since 2 < 8, swap 2 and 8\n//  array becomes [3, 4, 5, 2, 8]\n// compare 2 with arr[2] (5)\n//  since 2 < 5, swap 2 and 5\n//  array becomes [3, 4, 2, 5, 8]\n// compare 2 with arr[1] (4)\n//  since 2 < 4, swap 2 and 4\n//  array becomes [3, 2, 4, 5, 8]\n// compare 2 with arr[0] (3)\n//  since 2 < 3, swap 2 and 3\n//  array becomes [2, 3, 4, 5, 8]\n"
+          }
+        ]
+      }
+    }
+  ]
+}
