@@ -1,0 +1,413 @@
+{
+  "slug": "selection-sort",
+  "title": "Selection Sort",
+  "order": 1,
+  "date": "2026-10-03",
+  "visible": true,
+  "difficulty": "easy",
+  "tags": [],
+  "patterns": [
+    "two-pointers",
+    "sorting"
+  ],
+  "description": "Implement the selection sort algorithm to sort an array of numbers in ascending order.",
+  "constraints": [],
+  "examples": [
+    {
+      "input": "[5, 3, 8, 4, 2]",
+      "output": "[2, 3, 4, 5, 8]"
+    },
+    {
+      "input": "[1, 2, 3, 4, 5]",
+      "output": "[1, 2, 3, 4, 5]"
+    },
+    {
+      "input": "[10, 9, 8, 7]",
+      "output": "[7, 8, 9, 10]"
+    }
+  ],
+  "functionName": {
+    "python": "selection_sort",
+    "javascript": "selectionSort",
+    "typescript": "selectionSort"
+  },
+  "starterCode": {
+    "python": "def selection_sort(arr):\n    return arr\n",
+    "javascript": "function selectionSort(arr) {\n  return arr;\n}\n",
+    "typescript": "function selectionSort(arr: number[]): number[] {\n    return arr;\n}\n"
+  },
+  "tests": [
+    {
+      "name": "Sort [5, 3, 8, 4, 2]",
+      "args": [
+        [
+          5,
+          3,
+          8,
+          4,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        3,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "name": "Sort [1, 2, 3, 4, 5]",
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Sort [10, 9, 8, 7]",
+      "args": [
+        [
+          10,
+          9,
+          8,
+          7
+        ]
+      ],
+      "expected": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "Sort [3, 1, 4, 1, 5, 9, 2, 6, 5]",
+      "args": [
+        [
+          3,
+          1,
+          4,
+          1,
+          5,
+          9,
+          2,
+          6,
+          5
+        ]
+      ],
+      "expected": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5,
+        5,
+        6,
+        9
+      ]
+    },
+    {
+      "name": "Sort [-822, 548, 309, -122, -134, 718, -829, 395, -597, -812, 53, 952, 472, 523, 435, 572, 26, -744, 680, -99, 1, -259, -635, 854, 563, 288, -195, 646, 91, -113, -99, -546, -816, 109, 776, -873, 717, 656, -447, 263, -670, 516, 401, -291, -865, 942, -109, 787, 356, 557, 520, -611, -272, -67, -4, -913, 93, -692, 487, 366, 845, 490, -267, 935, -178, -349, 811, -259, -848, -61, 592, -621, -74, -741, 373, -49, -340, -546, 129, 340, 881, -126, -679, 666, 260, 401, -806, -375, 536, 665, -130, 610, 684, -225, 797, -424, -521, 365, 274, -721]",
+      "args": [
+        [
+          -822,
+          548,
+          309,
+          -122,
+          -134,
+          718,
+          -829,
+          395,
+          -597,
+          -812,
+          53,
+          952,
+          472,
+          523,
+          435,
+          572,
+          26,
+          -744,
+          680,
+          -99,
+          1,
+          -259,
+          -635,
+          854,
+          563,
+          288,
+          -195,
+          646,
+          91,
+          -113,
+          -99,
+          -546,
+          -816,
+          109,
+          776,
+          -873,
+          717,
+          656,
+          -447,
+          263,
+          -670,
+          516,
+          401,
+          -291,
+          -865,
+          942,
+          -109,
+          787,
+          356,
+          557,
+          520,
+          -611,
+          -272,
+          -67,
+          -4,
+          -913,
+          93,
+          -692,
+          487,
+          366,
+          845,
+          490,
+          -267,
+          935,
+          -178,
+          -349,
+          811,
+          -259,
+          -848,
+          -61,
+          592,
+          -621,
+          -74,
+          -741,
+          373,
+          -49,
+          -340,
+          -546,
+          129,
+          340,
+          881,
+          -126,
+          -679,
+          666,
+          260,
+          401,
+          -806,
+          -375,
+          536,
+          665,
+          -130,
+          610,
+          684,
+          -225,
+          797,
+          -424,
+          -521,
+          365,
+          274,
+          -721
+        ]
+      ],
+      "expected": [
+        -913,
+        -873,
+        -865,
+        -848,
+        -829,
+        -822,
+        -816,
+        -812,
+        -806,
+        -744,
+        -741,
+        -721,
+        -692,
+        -679,
+        -670,
+        -635,
+        -621,
+        -611,
+        -597,
+        -546,
+        -546,
+        -521,
+        -447,
+        -424,
+        -375,
+        -349,
+        -340,
+        -291,
+        -272,
+        -267,
+        -259,
+        -259,
+        -225,
+        -195,
+        -178,
+        -134,
+        -130,
+        -126,
+        -122,
+        -113,
+        -109,
+        -99,
+        -99,
+        -74,
+        -67,
+        -61,
+        -49,
+        -4,
+        1,
+        26,
+        53,
+        91,
+        93,
+        109,
+        129,
+        260,
+        263,
+        274,
+        288,
+        309,
+        340,
+        356,
+        365,
+        366,
+        373,
+        395,
+        401,
+        401,
+        435,
+        472,
+        487,
+        490,
+        516,
+        520,
+        523,
+        536,
+        548,
+        557,
+        563,
+        572,
+        592,
+        610,
+        646,
+        656,
+        665,
+        666,
+        680,
+        684,
+        717,
+        718,
+        776,
+        787,
+        797,
+        811,
+        845,
+        854,
+        881,
+        935,
+        942,
+        952
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "approachName": "Nested For Loops",
+      "summary": "Divides the array into a sorted and unsorted region, repeatedly finding the minimum element from the unsorted region and moving it to the front.",
+      "timeComplexity": "O(n^2)",
+      "spaceComplexity": "O(1)",
+      "technique": {
+        "primaryPattern": "two-pointers",
+        "optimal": false
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function selectionSort(arr: number[]): number[] { \n  return [];\n}"
+          },
+          {
+            "title": "Understand the problem",
+            "explanation": "",
+            "code": "function selectionSort(arr: number[]): number[] { \n  return [];\n}\n\n// understand the problem\n// Selection sort divides the array into a sorted and unsorted region.\n// It repeatedly finds the minimum element from the unsorted region\n// and moves it to the front of the sorted region."
+          },
+          {
+            "title": "Analyse an example",
+            "explanation": "",
+            "code": "function selectionSort(arr: number[]): number[] { \n  return [];\n}\n\n// understand the problem\n// Selection sort divides the array into a sorted and unsorted region.\n// It repeatedly finds the minimum element from the unsorted region\n// and moves it to the front of the sorted region.\n\n// analyse an example\n// Example: arr = [5, 3, 8, 4, 2]\n// n = 5\n\n// first pass, start from arr[0]\n// i = 0, j = i + 1 (max comparison 4)\n// j = 1, compare 5 and 3, 3 is smallest\n// j = 2, compare 3 and 8, 3 is still smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 2, 2 is smallest\n// swap arr[0] and arr[4], move smallest to front, arr = [2, 3, 8, 4, 5]"
+          },
+          {
+            "title": "Second paass",
+            "explanation": "",
+            "code": "function selectionSort(arr: number[]): number[] { \n  return [];\n}\n\n// understand the problem\n// Selection sort divides the array into a sorted and unsorted region.\n// It repeatedly finds the minimum element from the unsorted region\n// and moves it to the front of the sorted region.\n\n// analyse an example\n// Example: arr = [5, 3, 8, 4, 2]\n// n = 5\n\n// first pass, start from arr[0]\n// i = 0, j = i + 1 (max comparison 4)\n// j = 1, compare 5 and 3, 3 is smallest\n// j = 2, compare 3 and 8, 3 is still smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 2, 2 is smallest\n// swap arr[0] and arr[4], move smallest to front, arr = [2, 3, 8, 4, 5]\n\n// second pass, start from arr[1]\n// i = 1, j = i + 1 (max comparison 3)\n// j = 2, compare 3 and 8, 3 is smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 5, 3 is still smallest\n// since arr[1] = 3, no need to swap, arr = [2, 3, 8, 4, 5]"
+          },
+          {
+            "title": "Third pass",
+            "explanation": "",
+            "code": "function selectionSort(arr: number[]): number[] { \n  return [];\n}\n\n// understand the problem\n// Selection sort divides the array into a sorted and unsorted region.\n// It repeatedly finds the minimum element from the unsorted region\n// and moves it to the front of the sorted region.\n\n// analyse an example\n// Example: arr = [5, 3, 8, 4, 2]\n// n = 5\n\n// first pass, start from arr[0]\n// i = 0, j = i + 1 (max comparison 4)\n// j = 1, compare 5 and 3, 3 is smallest\n// j = 2, compare 3 and 8, 3 is still smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 2, 2 is smallest\n// swap arr[0] and arr[4], move smallest to front, arr = [2, 3, 8, 4, 5]\n\n// second pass, start from arr[1]\n// i = 1, j = i + 1 (max comparison 3)\n// j = 2, compare 3 and 8, 3 is smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 5, 3 is still smallest\n// since arr[1] = 3, no need to swap, arr = [2, 3, 8, 4, 5]\n\n// third pass, start from arr[2]\n// i = 2, j = i + 1 (max comparison 2)\n// j = 3, compare 8 and 4, 4 is smallest\n// j = 4, compare 4 and 5, 4 is still smallest\n// swap arr[2] and arr[3], move smallest to front, arr = [2, 3, 4, 8, 5]"
+          },
+          {
+            "title": "Fourth pass",
+            "explanation": "",
+            "code": "function selectionSort(arr: number[]): number[] { \n  return [];\n}\n\n// understand the problem\n// Selection sort divides the array into a sorted and unsorted region.\n// It repeatedly finds the minimum element from the unsorted region\n// and moves it to the front of the sorted region.\n\n// analyse an example\n// Example: arr = [5, 3, 8, 4, 2]\n// n = 5\n\n// first pass, start from arr[0]\n// i = 0, j = i + 1 (max comparison 4)\n// j = 1, compare 5 and 3, 3 is smallest\n// j = 2, compare 3 and 8, 3 is still smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 2, 2 is smallest\n// swap arr[0] and arr[4], move smallest to front, arr = [2, 3, 8, 4, 5]\n\n// second pass, start from arr[1]\n// i = 1, j = i + 1 (max comparison 3)\n// j = 2, compare 3 and 8, 3 is smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 5, 3 is still smallest\n// since arr[1] = 3, no need to swap, arr = [2, 3, 8, 4, 5]\n\n// third pass, start from arr[2]\n// i = 2, j = i + 1 (max comparison 2)\n// j = 3, compare 8 and 4, 4 is smallest\n// j = 4, compare 4 and 5, 4 is still smallest\n// swap arr[2] and arr[3], move smallest to front, arr = [2, 3, 4, 8, 5]\n\n// fourth pass, start from arr[3]\n// i = 3, j = i + 1 (max comparison 1)\n// j = 4, compare 8 and 5, 5 is smallest\n// swap arr[3] and arr[4], move smallest to front, arr = [2, 3, 4, 5, 8]\n"
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "function selectionSort(arr: number[]): number[] { \n  const n = arr.length;\n\n  // outer loop for passes\n\n    // assume current index hold the minimum value\n\n    // inner loop to find the minimum element in the unsorted region\n\n    // swap the found minimum element with the current index only if true minimum is found\n\n  return arr;\n}\n\n// understand the problem\n// Selection sort divides the array into a sorted and unsorted region.\n// It repeatedly finds the minimum element from the unsorted region\n// and moves it to the front of the sorted region.\n\n// analyse an example\n// Example: arr = [5, 3, 8, 4, 2]\n// n = 5\n\n// first pass, start from arr[0]\n// i = 0, j = i + 1 (max comparison 4)\n// j = 1, compare 5 and 3, 3 is smallest\n// j = 2, compare 3 and 8, 3 is still smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 2, 2 is smallest\n// swap arr[0] and arr[4], move smallest to front, arr = [2, 3, 8, 4, 5]\n\n// second pass, start from arr[1]\n// i = 1, j = i + 1 (max comparison 3)\n// j = 2, compare 3 and 8, 3 is smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 5, 3 is still smallest\n// since arr[1] = 3, no need to swap, arr = [2, 3, 8, 4, 5]\n\n// third pass, start from arr[2]\n// i = 2, j = i + 1 (max comparison 2)\n// j = 3, compare 8 and 4, 4 is smallest\n// j = 4, compare 4 and 5, 4 is still smallest\n// swap arr[2] and arr[3], move smallest to front, arr = [2, 3, 4, 8, 5]\n\n// fourth pass, start from arr[3]\n// i = 3, j = i + 1 (max comparison 1)\n// j = 4, compare 8 and 5, 5 is smallest\n// swap arr[3] and arr[4], move smallest to front, arr = [2, 3, 4, 5, 8]\n"
+          },
+          {
+            "title": "Outer loop",
+            "explanation": "",
+            "code": "function selectionSort(arr: number[]): number[] { \n  const n = arr.length;\n\n  // outer loop for passes\n  for (let i = 0; i < n - 1; i++) {\n\n    // assume current index hold the minimum value\n\n    // inner loop to find the minimum element in the unsorted region\n\n    // swap the found minimum element with the current index only if true minimum is found\n  }\n  return arr;\n}\n\n// understand the problem\n// Selection sort divides the array into a sorted and unsorted region.\n// It repeatedly finds the minimum element from the unsorted region\n// and moves it to the front of the sorted region.\n\n// analyse an example\n// Example: arr = [5, 3, 8, 4, 2]\n// n = 5\n\n// first pass, start from arr[0]\n// i = 0, j = i + 1 (max comparison 4)\n// j = 1, compare 5 and 3, 3 is smallest\n// j = 2, compare 3 and 8, 3 is still smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 2, 2 is smallest\n// swap arr[0] and arr[4], move smallest to front, arr = [2, 3, 8, 4, 5]\n\n// second pass, start from arr[1]\n// i = 1, j = i + 1 (max comparison 3)\n// j = 2, compare 3 and 8, 3 is smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 5, 3 is still smallest\n// since arr[1] = 3, no need to swap, arr = [2, 3, 8, 4, 5]\n\n// third pass, start from arr[2]\n// i = 2, j = i + 1 (max comparison 2)\n// j = 3, compare 8 and 4, 4 is smallest\n// j = 4, compare 4 and 5, 4 is still smallest\n// swap arr[2] and arr[3], move smallest to front, arr = [2, 3, 4, 8, 5]\n\n// fourth pass, start from arr[3]\n// i = 3, j = i + 1 (max comparison 1)\n// j = 4, compare 8 and 5, 5 is smallest\n// swap arr[3] and arr[4], move smallest to front, arr = [2, 3, 4, 5, 8]\n"
+          },
+          {
+            "title": "Initial minimum index",
+            "explanation": "",
+            "code": "function selectionSort(arr: number[]): number[] { \n  const n = arr.length;\n\n  // outer loop for passes\n  for (let i = 0; i < n - 1; i++) {\n\n    // assume current index hold the minimum value\n    let minIndex = i;\n\n    // inner loop to find the minimum element in the unsorted region\n\n    // swap the found minimum element with the current index only if true minimum is found\n  }\n  return arr;\n}\n\n// understand the problem\n// Selection sort divides the array into a sorted and unsorted region.\n// It repeatedly finds the minimum element from the unsorted region\n// and moves it to the front of the sorted region.\n\n// analyse an example\n// Example: arr = [5, 3, 8, 4, 2]\n// n = 5\n\n// first pass, start from arr[0]\n// i = 0, j = i + 1 (max comparison 4)\n// j = 1, compare 5 and 3, 3 is smallest\n// j = 2, compare 3 and 8, 3 is still smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 2, 2 is smallest\n// swap arr[0] and arr[4], move smallest to front, arr = [2, 3, 8, 4, 5]\n\n// second pass, start from arr[1]\n// i = 1, j = i + 1 (max comparison 3)\n// j = 2, compare 3 and 8, 3 is smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 5, 3 is still smallest\n// since arr[1] = 3, no need to swap, arr = [2, 3, 8, 4, 5]\n\n// third pass, start from arr[2]\n// i = 2, j = i + 1 (max comparison 2)\n// j = 3, compare 8 and 4, 4 is smallest\n// j = 4, compare 4 and 5, 4 is still smallest\n// swap arr[2] and arr[3], move smallest to front, arr = [2, 3, 4, 8, 5]\n\n// fourth pass, start from arr[3]\n// i = 3, j = i + 1 (max comparison 1)\n// j = 4, compare 8 and 5, 5 is smallest\n// swap arr[3] and arr[4], move smallest to front, arr = [2, 3, 4, 5, 8]\n"
+          },
+          {
+            "title": "Inner loop",
+            "explanation": "",
+            "code": "function selectionSort(arr: number[]): number[] { \n  const n = arr.length;\n\n  // outer loop for passes\n  for (let i = 0; i < n - 1; i++) {\n\n    // assume current index hold the minimum value\n    let minIndex = i;\n\n    // inner loop to find the minimum element in the unsorted region\n    for (let j = i + 1; j < n; j++) { \n    }\n\n    // swap the found minimum element with the current index only if true minimum is found\n  }\n  return arr;\n}\n\n// understand the problem\n// Selection sort divides the array into a sorted and unsorted region.\n// It repeatedly finds the minimum element from the unsorted region\n// and moves it to the front of the sorted region.\n\n// analyse an example\n// Example: arr = [5, 3, 8, 4, 2]\n// n = 5\n\n// first pass, start from arr[0]\n// i = 0, j = i + 1 (max comparison 4)\n// j = 1, compare 5 and 3, 3 is smallest\n// j = 2, compare 3 and 8, 3 is still smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 2, 2 is smallest\n// swap arr[0] and arr[4], move smallest to front, arr = [2, 3, 8, 4, 5]\n\n// second pass, start from arr[1]\n// i = 1, j = i + 1 (max comparison 3)\n// j = 2, compare 3 and 8, 3 is smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 5, 3 is still smallest\n// since arr[1] = 3, no need to swap, arr = [2, 3, 8, 4, 5]\n\n// third pass, start from arr[2]\n// i = 2, j = i + 1 (max comparison 2)\n// j = 3, compare 8 and 4, 4 is smallest\n// j = 4, compare 4 and 5, 4 is still smallest\n// swap arr[2] and arr[3], move smallest to front, arr = [2, 3, 4, 8, 5]\n\n// fourth pass, start from arr[3]\n// i = 3, j = i + 1 (max comparison 1)\n// j = 4, compare 8 and 5, 5 is smallest\n// swap arr[3] and arr[4], move smallest to front, arr = [2, 3, 4, 5, 8]\n"
+          },
+          {
+            "title": "Find true minimum",
+            "explanation": "",
+            "code": "function selectionSort(arr: number[]): number[] { \n  const n = arr.length;\n\n  // outer loop for passes\n  for (let i = 0; i < n - 1; i++) {\n\n    // assume current index hold the minimum value\n    let minIndex = i;\n\n    // inner loop to find the minimum element in the unsorted region\n    for (let j = i + 1; j < n; j++) {\n      if (arr[j] < arr[minIndex]) {\n        minIndex = j;\n      }\n    }\n\n    // swap the found minimum element with the current index only if true minimum is found\n  }\n  return arr;\n}\n\n// understand the problem\n// Selection sort divides the array into a sorted and unsorted region.\n// It repeatedly finds the minimum element from the unsorted region\n// and moves it to the front of the sorted region.\n\n// analyse an example\n// Example: arr = [5, 3, 8, 4, 2]\n// n = 5\n\n// first pass, start from arr[0]\n// i = 0, j = i + 1 (max comparison 4)\n// j = 1, compare 5 and 3, 3 is smallest\n// j = 2, compare 3 and 8, 3 is still smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 2, 2 is smallest\n// swap arr[0] and arr[4], move smallest to front, arr = [2, 3, 8, 4, 5]\n\n// second pass, start from arr[1]\n// i = 1, j = i + 1 (max comparison 3)\n// j = 2, compare 3 and 8, 3 is smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 5, 3 is still smallest\n// since arr[1] = 3, no need to swap, arr = [2, 3, 8, 4, 5]\n\n// third pass, start from arr[2]\n// i = 2, j = i + 1 (max comparison 2)\n// j = 3, compare 8 and 4, 4 is smallest\n// j = 4, compare 4 and 5, 4 is still smallest\n// swap arr[2] and arr[3], move smallest to front, arr = [2, 3, 4, 8, 5]\n\n// fourth pass, start from arr[3]\n// i = 3, j = i + 1 (max comparison 1)\n// j = 4, compare 8 and 5, 5 is smallest\n// swap arr[3] and arr[4], move smallest to front, arr = [2, 3, 4, 5, 8]\n"
+          },
+          {
+            "title": "Swap true minimum with current index",
+            "explanation": "",
+            "code": "function selectionSort(arr: number[]): number[] { \n  const n = arr.length;\n\n  // outer loop for passes\n  for (let i = 0; i < n - 1; i++) {\n\n    // assume current index hold the minimum value\n    let minIndex = i;\n\n    // inner loop to find the minimum element in the unsorted region\n    for (let j = i + 1; j < n; j++) {\n      if (arr[j] < arr[minIndex]) {\n        minIndex = j;\n      }\n    }\n\n    // swap the found minimum element with the current index only if true minimum is found\n    if (minIndex !== i) {\n      const temp = arr[i];\n      arr[i] = arr[minIndex];\n      arr[minIndex] = temp;\n    }\n  }\n  return arr;\n}\n\n// understand the problem\n// Selection sort divides the array into a sorted and unsorted region.\n// It repeatedly finds the minimum element from the unsorted region\n// and moves it to the front of the sorted region.\n\n// analyse an example\n// Example: arr = [5, 3, 8, 4, 2]\n// n = 5\n\n// first pass, start from arr[0]\n// i = 0, j = i + 1 (max comparison 4)\n// j = 1, compare 5 and 3, 3 is smallest\n// j = 2, compare 3 and 8, 3 is still smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 2, 2 is smallest\n// swap arr[0] and arr[4], move smallest to front, arr = [2, 3, 8, 4, 5]\n\n// second pass, start from arr[1]\n// i = 1, j = i + 1 (max comparison 3)\n// j = 2, compare 3 and 8, 3 is smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 5, 3 is still smallest\n// since arr[1] = 3, no need to swap, arr = [2, 3, 8, 4, 5]\n\n// third pass, start from arr[2]\n// i = 2, j = i + 1 (max comparison 2)\n// j = 3, compare 8 and 4, 4 is smallest\n// j = 4, compare 4 and 5, 4 is still smallest\n// swap arr[2] and arr[3], move smallest to front, arr = [2, 3, 4, 8, 5]\n\n// fourth pass, start from arr[3]\n// i = 3, j = i + 1 (max comparison 1)\n// j = 4, compare 8 and 5, 5 is smallest\n// swap arr[3] and arr[4], move smallest to front, arr = [2, 3, 4, 5, 8]\n"
+          },
+          {
+            "title": "Use js destructuring assignment",
+            "explanation": "",
+            "code": "function selectionSort(arr: number[]): number[] { \n  const n = arr.length;\n\n  // outer loop for passes\n  for (let i = 0; i < n - 1; i++) {\n\n    // assume current index hold the minimum value\n    let minIndex = i;\n\n    // inner loop to find the minimum element in the unsorted region\n    for (let j = i + 1; j < n; j++) {\n      if (arr[j] < arr[minIndex]) {\n        minIndex = j;\n      }\n    }\n\n    // swap the found minimum element with the current index only if true minimum is found\n    if (minIndex !== i) {\n      [arr[i], arr[minIndex]] = [arr[minIndex], arr[i]];\n    }\n  }\n  return arr;\n}\n\n// understand the problem\n// Selection sort divides the array into a sorted and unsorted region.\n// It repeatedly finds the minimum element from the unsorted region\n// and moves it to the front of the sorted region.\n\n// analyse an example\n// Example: arr = [5, 3, 8, 4, 2]\n// n = 5\n\n// first pass, start from arr[0]\n// i = 0, j = i + 1 (max comparison 4)\n// j = 1, compare 5 and 3, 3 is smallest\n// j = 2, compare 3 and 8, 3 is still smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 2, 2 is smallest\n// swap arr[0] and arr[4], move smallest to front, arr = [2, 3, 8, 4, 5]\n\n// second pass, start from arr[1]\n// i = 1, j = i + 1 (max comparison 3)\n// j = 2, compare 3 and 8, 3 is smallest\n// j = 3, compare 3 and 4, 3 is still smallest\n// j = 4, compare 3 and 5, 3 is still smallest\n// since arr[1] = 3, no need to swap, arr = [2, 3, 8, 4, 5]\n\n// third pass, start from arr[2]\n// i = 2, j = i + 1 (max comparison 2)\n// j = 3, compare 8 and 4, 4 is smallest\n// j = 4, compare 4 and 5, 4 is still smallest\n// swap arr[2] and arr[3], move smallest to front, arr = [2, 3, 4, 8, 5]\n\n// fourth pass, start from arr[3]\n// i = 3, j = i + 1 (max comparison 1)\n// j = 4, compare 8 and 5, 5 is smallest\n// swap arr[3] and arr[4], move smallest to front, arr = [2, 3, 4, 5, 8]\n"
+          }
+        ]
+      }
+    }
+  ]
+}
