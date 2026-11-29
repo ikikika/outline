@@ -1,0 +1,207 @@
+{
+  "slug": "pyramid-steps",
+  "title": "Pyramid Steps",
+  "order": 1,
+  "date": "2026-09-19",
+  "visible": true,
+  "difficulty": "easy",
+  "tags": [],
+  "patterns": [
+    "brute-force", 
+    "recursion"
+  ],
+  "description": "Write a function that accepts a number n.  The function should console log a pyramid shape with N levels using the # character.  Make sure the pyramid has spaces on both the left *and* right hand sides.",
+  "constraints": [],
+  "compare": "stdout",
+  "examples": [
+    {
+      "input": "1",
+      "output": "\n#"
+    },
+    {
+      "input": "2",
+      "output": "\n # \n###"
+    },
+    {
+      "input": "3",
+      "output": "\n  #  \n ### \n#####"
+    }
+  ],
+  "functionName": {
+    "python": "pyramid",
+    "javascript": "pyramid",
+    "typescript": "pyramid"
+  },
+  "starterCode": {
+    "python": "def pyramid(n):\n    # Return the pyramid shape.\n    pass\n",
+    "javascript": "function pyramid(n) {\n  // Return the pyramid shape.\n}\n",
+    "typescript": "function pyramid(n: number): void {\n  // Return the pyramid shape.\n}\n"
+  },
+  "tests": [
+    {
+      "name": "prints a pryamid for n = 2",
+      "args": [
+        2
+      ],
+      "expected": " # \n###"
+    },
+    {
+      "name": "prints a pryamid for n = 3",
+      "args": [
+        3
+      ],
+      "expected": "  #  \n ### \n#####"
+    },
+    {
+      "name": "prints a pryamid for n = 4",
+      "args": [
+        4
+      ],
+      "expected": "   #   \n  ###  \n ##### \n#######"
+    }
+  ],
+  "solutions": [
+    {
+      "approachName": "Nested loops",
+      "summary": "Use two nested loops to print the pyramid shape.",
+      "timeComplexity": "O(n^2)",
+      "spaceComplexity": "O(n)",
+      "technique": {
+        "primaryPattern": "brute-force",
+        "optimal": false
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// colummn indexes\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 3       | 4       | 4        | 5         | 8       |\n// | 1       | 0         | 2       | 3       | 5        | 6         | 8       |\n// | 2       | 0         | 1       | 2       | 6        | 7         | 8       |\n// | 3       | 0         | 0       | 1       | 7        | 8         | 8       |\n// | 4       | NA        | NA      | 0       | 8        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 2       | 3       | 3        | 4         | 6       |\n// | 1       | 0         | 1       | 2       | 4        | 5         | 6       |\n// | 2       | 0         | 0       | 1       | 5        | 6         | 6       |\n// | 3       | NA        | NA      | 0       | 6        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// formulas are accurate\n\n// observe that output should have n rows and 2n-1 columns\n// observe that for rows < index (n-1),\n  // position of spaces before the # is from column 0 to (n-row-2)\n  // position of # starts at column with index (n-row-1) and ends at (n+row)\n  // position of spaces after the # is from column (n+row) to (2n-1)\n// observe that for row index (n-1),\n  // # starts at column 0 and ends at (2n-1)\n\n// we can write a series of nested loops, \n  // 1 to loop through rows \n  // 3 to loop through columns within rows to determine whether to print spaces before, # or spaces after\n// as we loop through columns, divide into 3 cases\n  // from col 0 to (n-row-2), print spaces\n  // from col (n-row-1) to (n-1+row), print #\n  // from col (n+row) to (2n-1), print spaces\n// after each row, print a new line\n  \n"
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n  // loop through n rows\n\n    // initialize a variable to store the row string\n\n    // initialise a variable to store the number of columns\n\n    // if row < n-1,\n\n      // loop through from column 0 to (n-row-2) inclusive, print spaces\n\n      // loop through from column (n-row-1) to (n-1+row) inclusive, print #\n\n      // loop through from column (n+row) to (2n-2) inclusive, print spaces\n\n    // else \n\n      // set 2n-1 columns to #\n\n    // print the row string\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// colummn indexes\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 3       | 4       | 4        | 5         | 8       |\n// | 1       | 0         | 2       | 3       | 5        | 6         | 8       |\n// | 2       | 0         | 1       | 2       | 6        | 7         | 8       |\n// | 3       | 0         | 0       | 1       | 7        | 8         | 8       |\n// | 4       | NA        | NA      | 0       | 8        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 2       | 3       | 3        | 4         | 6       |\n// | 1       | 0         | 1       | 2       | 4        | 5         | 6       |\n// | 2       | 0         | 0       | 1       | 5        | 6         | 6       |\n// | 3       | NA        | NA      | 0       | 6        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// formulas are accurate\n\n// observe that output should have n rows and 2n-1 columns\n// observe that for rows < index (n-1),\n  // position of spaces before the # is from column 0 to (n-row-2)\n  // position of # starts at column with index (n-row-1) and ends at (n+row)\n  // position of spaces after the # is from column (n+row) to (2n-1)\n// observe that for row index (n-1),\n  // # starts at column 0 and ends at (2n-1)\n\n// we can write a series of nested loops, \n  // 1 to loop through rows \n  // 3 to loop through columns within rows to determine whether to print spaces before, # or spaces after\n// as we loop through columns, divide into 3 cases\n  // from col 0 to (n-row-2), print spaces\n  // from col (n-row-1) to (n-1+row), print #\n  // from col (n+row) to (2n-1), print spaces\n// after each row, print a new line"
+          },
+          {
+            "title": "Set up for loop",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n  // loop through n rows\n  for(let row = 0; row < n; row++) {\n\n    // initialize a variable to store the row string\n    let stairs = '';\n    \n    // initialise a variable to store the number of columns\n    let cols = 2*n-1;\n    \n    // if row < n-1,\n\n      // loop through from column 0 to (n-row-2) inclusive, print spaces\n\n      // loop through from column (n-row-1) to (n-1+row) inclusive, print #\n\n      // loop through from column (n+row) to (2n-2) inclusive, print spaces\n\n    // else \n    \n      // set 2n-1 columns to #\n\n    // print the row string\n  }\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// colummn indexes\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 3       | 4       | 4        | 5         | 8       |\n// | 1       | 0         | 2       | 3       | 5        | 6         | 8       |\n// | 2       | 0         | 1       | 2       | 6        | 7         | 8       |\n// | 3       | 0         | 0       | 1       | 7        | 8         | 8       |\n// | 4       | NA        | NA      | 0       | 8        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 2       | 3       | 3        | 4         | 6       |\n// | 1       | 0         | 1       | 2       | 4        | 5         | 6       |\n// | 2       | 0         | 0       | 1       | 5        | 6         | 6       |\n// | 3       | NA        | NA      | 0       | 6        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// formulas are accurate\n\n// observe that output should have n rows and 2n-1 columns\n// observe that for rows < index (n-1),\n  // position of spaces before the # is from column 0 to (n-row-2)\n  // position of # starts at column with index (n-row-1) and ends at (n+row)\n  // position of spaces after the # is from column (n+row) to (2n-1)\n// observe that for row index (n-1),\n  // # starts at column 0 and ends at (2n-1)\n\n// we can write a series of nested loops, \n  // 1 to loop through rows \n  // 3 to loop through columns within rows to determine whether to print spaces before, # or spaces after\n// as we loop through columns, divide into 3 cases\n  // from col 0 to (n-row-2), print spaces\n  // from col (n-row-1) to (n-1+row), print #\n  // from col (n+row) to (2n-1), print spaces\n// after each row, print a new line"
+          },
+          {
+            "title": "Rows with index less than n-1",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n  // loop through n rows\n  for(let row = 0; row < n; row++) {\n\n    // initialize a variable to store the row string\n    let stairs = '';\n    \n    // initialise a variable to store the number of columns\n    let cols = 2*n-1;\n    \n    // if row < n-1,\n    if(row < n-1) {\n\n      // loop through from column 0 to (n-row-2) inclusive, print spaces\n\n      // loop through from column (n-row-1) to (n-1+row) inclusive, print #\n\n      // loop through from column (n+row) to (2n-2) inclusive, print spaces\n\n    }\n    // else \n    \n      // set 2n-1 columns to #\n\n    // print the row string\n  }\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// colummn indexes\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 3       | 4       | 4        | 5         | 8       |\n// | 1       | 0         | 2       | 3       | 5        | 6         | 8       |\n// | 2       | 0         | 1       | 2       | 6        | 7         | 8       |\n// | 3       | 0         | 0       | 1       | 7        | 8         | 8       |\n// | 4       | NA        | NA      | 0       | 8        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 2       | 3       | 3        | 4         | 6       |\n// | 1       | 0         | 1       | 2       | 4        | 5         | 6       |\n// | 2       | 0         | 0       | 1       | 5        | 6         | 6       |\n// | 3       | NA        | NA      | 0       | 6        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// formulas are accurate\n\n// observe that output should have n rows and 2n-1 columns\n// observe that for rows < index (n-1),\n  // position of spaces before the # is from column 0 to (n-row-2)\n  // position of # starts at column with index (n-row-1) and ends at (n+row)\n  // position of spaces after the # is from column (n+row) to (2n-1)\n// observe that for row index (n-1),\n  // # starts at column 0 and ends at (2n-1)\n\n// we can write a series of nested loops, \n  // 1 to loop through rows \n  // 3 to loop through columns within rows to determine whether to print spaces before, # or spaces after\n// as we loop through columns, divide into 3 cases\n  // from col 0 to (n-row-2), print spaces\n  // from col (n-row-1) to (n-1+row), print #\n  // from col (n+row) to (2n-1), print spaces\n// after each row, print a new line"
+          },
+          {
+            "title": "First for loop",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n  // loop through n rows\n  for(let row = 0; row < n; row++) {\n\n    // initialize a variable to store the row string\n    let stairs = '';\n    \n    // initialise a variable to store the number of columns\n    let cols = 2*n-1;\n    \n    // if row < n-1,\n    if(row < n-1) {\n\n      // loop through from column 0 to (n-row-2) inclusive, print spaces\n      for(let col = 0; col <= n-row-2; col++) {\n        stairs += ' ';\n      }\n\n      // loop through from column (n-row-1) to (n-1+row) inclusive, print #\n\n      // loop through from column (n+row) to (2n-2) inclusive, print spaces\n\n    }\n    // else \n    \n      // set 2n-1 columns to #\n\n    // print the row string\n  }\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// colummn indexes\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 3       | 4       | 4        | 5         | 8       |\n// | 1       | 0         | 2       | 3       | 5        | 6         | 8       |\n// | 2       | 0         | 1       | 2       | 6        | 7         | 8       |\n// | 3       | 0         | 0       | 1       | 7        | 8         | 8       |\n// | 4       | NA        | NA      | 0       | 8        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 2       | 3       | 3        | 4         | 6       |\n// | 1       | 0         | 1       | 2       | 4        | 5         | 6       |\n// | 2       | 0         | 0       | 1       | 5        | 6         | 6       |\n// | 3       | NA        | NA      | 0       | 6        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// formulas are accurate\n\n// observe that output should have n rows and 2n-1 columns\n// observe that for rows < index (n-1),\n  // position of spaces before the # is from column 0 to (n-row-2)\n  // position of # starts at column with index (n-row-1) and ends at (n+row)\n  // position of spaces after the # is from column (n+row) to (2n-1)\n// observe that for row index (n-1),\n  // # starts at column 0 and ends at (2n-1)\n\n// we can write a series of nested loops, \n  // 1 to loop through rows \n  // 3 to loop through columns within rows to determine whether to print spaces before, # or spaces after\n// as we loop through columns, divide into 3 cases\n  // from col 0 to (n-row-2), print spaces\n  // from col (n-row-1) to (n-1+row), print #\n  // from col (n+row) to (2n-1), print spaces\n// after each row, print a new line"
+          },
+          {
+            "title": "Second for loop",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n  // loop through n rows\n  for(let row = 0; row < n; row++) {\n\n    // initialize a variable to store the row string\n    let stairs = '';\n    \n    // initialise a variable to store the number of columns\n    let cols = 2*n-1;\n    \n    // if row < n-1,\n    if(row < n-1) {\n\n      // loop through from column 0 to (n-row-2) inclusive, print spaces\n      for(let col = 0; col <= n-row-2; col++) {\n        stairs += ' ';\n      }\n\n      // loop through from column (n-row-1) to (n-1+row) inclusive, print #\n      for(let col = n-row-1; col <= n-1+row; col++) {\n        stairs += '#';\n      }\n\n      // loop through from column (n+row) to (2n-2) inclusive, print spaces\n\n    }\n    // else \n    \n      // set 2n-1 columns to #\n\n    // print the row string\n  }\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// colummn indexes\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 3       | 4       | 4        | 5         | 8       |\n// | 1       | 0         | 2       | 3       | 5        | 6         | 8       |\n// | 2       | 0         | 1       | 2       | 6        | 7         | 8       |\n// | 3       | 0         | 0       | 1       | 7        | 8         | 8       |\n// | 4       | NA        | NA      | 0       | 8        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 2       | 3       | 3        | 4         | 6       |\n// | 1       | 0         | 1       | 2       | 4        | 5         | 6       |\n// | 2       | 0         | 0       | 1       | 5        | 6         | 6       |\n// | 3       | NA        | NA      | 0       | 6        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// formulas are accurate\n\n// observe that output should have n rows and 2n-1 columns\n// observe that for rows < index (n-1),\n  // position of spaces before the # is from column 0 to (n-row-2)\n  // position of # starts at column with index (n-row-1) and ends at (n+row)\n  // position of spaces after the # is from column (n+row) to (2n-1)\n// observe that for row index (n-1),\n  // # starts at column 0 and ends at (2n-1)\n\n// we can write a series of nested loops, \n  // 1 to loop through rows \n  // 3 to loop through columns within rows to determine whether to print spaces before, # or spaces after\n// as we loop through columns, divide into 3 cases\n  // from col 0 to (n-row-2), print spaces\n  // from col (n-row-1) to (n-1+row), print #\n  // from col (n+row) to (2n-1), print spaces\n// after each row, print a new line"
+          },
+          {
+            "title": "Third for loop",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n  // loop through n rows\n  for(let row = 0; row < n; row++) {\n\n    // initialize a variable to store the row string\n    let stairs = '';\n    \n    // initialise a variable to store the number of columns\n    let cols = 2*n-1;\n    \n    // if row < n-1,\n    if(row < n-1) {\n\n      // loop through from column 0 to (n-row-2) inclusive, print spaces\n      for(let col = 0; col <= n-row-2; col++) {\n        stairs += ' ';\n      }\n\n      // loop through from column (n-row-1) to (n-1+row) inclusive, print #\n      for(let col = n-row-1; col <= n-1+row; col++) {\n        stairs += '#';\n      }\n\n      // loop through from column (n+row) to (2n-2) inclusive, print spaces\n      for(let col = n+row; col < 2*n-1; col++) {\n        stairs += ' ';\n      }\n\n    }\n    // else \n    \n      // set 2n-1 columns to #\n\n    // print the row string\n  }\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// colummn indexes\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 3       | 4       | 4        | 5         | 8       |\n// | 1       | 0         | 2       | 3       | 5        | 6         | 8       |\n// | 2       | 0         | 1       | 2       | 6        | 7         | 8       |\n// | 3       | 0         | 0       | 1       | 7        | 8         | 8       |\n// | 4       | NA        | NA      | 0       | 8        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 2       | 3       | 3        | 4         | 6       |\n// | 1       | 0         | 1       | 2       | 4        | 5         | 6       |\n// | 2       | 0         | 0       | 1       | 5        | 6         | 6       |\n// | 3       | NA        | NA      | 0       | 6        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// formulas are accurate\n\n// observe that output should have n rows and 2n-1 columns\n// observe that for rows < index (n-1),\n  // position of spaces before the # is from column 0 to (n-row-2)\n  // position of # starts at column with index (n-row-1) and ends at (n+row)\n  // position of spaces after the # is from column (n+row) to (2n-1)\n// observe that for row index (n-1),\n  // # starts at column 0 and ends at (2n-1)\n\n// we can write a series of nested loops, \n  // 1 to loop through rows \n  // 3 to loop through columns within rows to determine whether to print spaces before, # or spaces after\n// as we loop through columns, divide into 3 cases\n  // from col 0 to (n-row-2), print spaces\n  // from col (n-row-1) to (n-1+row), print #\n  // from col (n+row) to (2n-1), print spaces\n// after each row, print a new line"
+          },
+          {
+            "title": "Final row",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n  // loop through n rows\n  for(let row = 0; row < n; row++) {\n\n    // initialize a variable to store the row string\n    let stairs = '';\n    \n    // initialise a variable to store the number of columns\n    let cols = 2*n-1;\n    \n    // if row < n-1,\n    if(row < n-1) {\n\n      // loop through from column 0 to (n-row-2) inclusive, print spaces\n      for(let col = 0; col <= n-row-2; col++) {\n        stairs += ' ';\n      }\n\n      // loop through from column (n-row-1) to (n-1+row) inclusive, print #\n      for(let col = n-row-1; col <= n-1+row; col++) {\n        stairs += '#';\n      }\n\n      // loop through from column (n+row) to (2n-2) inclusive, print spaces\n      for(let col = n+row; col < 2*n-1; col++) {\n        stairs += ' ';\n      }\n\n    } else {\n    // else \n    \n      // set 2n-1 columns to #\n      for(let col = 0; col < 2*n-1; col++) {\n        stairs += '#';\n      }\n      \n    }\n    // print the row string\n    console.log(stairs);\n\n  }\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// colummn indexes\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 3       | 4       | 4        | 5         | 8       |\n// | 1       | 0         | 2       | 3       | 5        | 6         | 8       |\n// | 2       | 0         | 1       | 2       | 6        | 7         | 8       |\n// | 3       | 0         | 0       | 1       | 7        | 8         | 8       |\n// | 4       | NA        | NA      | 0       | 8        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// | row     | spc start | spc end | # start | # end    | spc start | spc end |\n// | 0       | 0         | 2       | 3       | 3        | 4         | 6       |\n// | 1       | 0         | 1       | 2       | 4        | 5         | 6       |\n// | 2       | 0         | 0       | 1       | 5        | 6         | 6       |\n// | 3       | NA        | NA      | 0       | 6        | NA        | NA      |\n// | formula | 0         | n-row-2 | n-row-1 | n-1+row  | n+row     | 2n-1    |\n\n// formulas are accurate\n\n// observe that output should have n rows and 2n-1 columns\n// observe that for rows < index (n-1),\n  // position of spaces before the # is from column 0 to (n-row-2)\n  // position of # starts at column with index (n-row-1) and ends at (n+row)\n  // position of spaces after the # is from column (n+row) to (2n-1)\n// observe that for row index (n-1),\n  // # starts at column 0 and ends at (2n-1)\n\n// we can write a series of nested loops, \n  // 1 to loop through rows \n  // 3 to loop through columns within rows to determine whether to print spaces before, # or spaces after\n// as we loop through columns, divide into 3 cases\n  // from col 0 to (n-row-2), print spaces\n  // from col (n-row-1) to (n-1+row), print #\n  // from col (n+row) to (2n-1), print spaces\n// after each row, print a new line"
+          }
+        ]
+      }
+    },
+    {
+      "approachName": "Emanate from midpoint",
+      "summary": "From the center column, expand #s outward by row on each side.",
+      "timeComplexity": "O(n^2)",
+      "spaceComplexity": "O(n)",
+      "technique": {
+        "primaryPattern": "brute-force",
+        "optimal": true
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// observe that the midpoint is at column index (n-1)\n// observe that there are (row) # characters to the left and right of the midpoint\n// observe that there are (n-row-1) spaces to the left and right of the # characters\n// observe that if the column index <= midpoint - row and >= midpoint + row, print # else print spaces\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// observations are accurate"
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n    // determine midpoint\n\n    // loop through rows\n\n        // initialise variable for row string\n\n        // loop through columns\n\n            // determine whether to print spaces or #\n        \n        // print the row\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// observe that the midpoint is at column index (n-1)\n// observe that there are (row) # characters to the left and right of the midpoint\n// observe that there are (n-row-1) spaces to the left and right of the # characters\n// observe that if the column index <= midpoint - row and >= midpoint + row, print # else print spaces\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// observations are accurate"
+          },
+          {
+            "title": "Implement plan",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n    // determine midpoint\n    const midpoint = Math.floor((2*n-1)/2);\n\n    // loop through rows\n    for(let row = 0; row < n; row++) {\n\n        // initialise variable for row string\n        let rowString = '';\n        \n        // loop through columns\n\n            // determine whether to print spaces or #\n        \n        // print the row\n        console.log(rowString);\n    }\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// observe that the midpoint is at column index (n-1)\n// observe that there are (row) # characters to the left and right of the midpoint\n// observe that there are (n-row-1) spaces to the left and right of the # characters\n// observe that if the column index <= midpoint - row and >= midpoint + row, print # else print spaces\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// observations are accurate"
+          },
+          {
+            "title": "Loop through columns",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n    // determine midpoint\n    const midpoint = Math.floor((2*n-1)/2);\n\n    // loop through rows\n    for(let row = 0; row < n; row++) {\n\n        // initialise variable for row string\n        let rowString = '';\n        \n        // loop through columns\n        for(let col = 0; col < 2*n-1; col++) {\n\n            // determine whether to print spaces or #\n\n        }\n        // print the row\n        console.log(rowString);\n    }\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// observe that the midpoint is at column index (n-1)\n// observe that there are (row) # characters to the left and right of the midpoint\n// observe that there are (n-row-1) spaces to the left and right of the # characters\n// observe that if the column index <= midpoint - row and >= midpoint + row, print # else print spaces\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// observations are accurate"
+          },
+          {
+            "title": "Determine # or space",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n    // determine midpoint\n    const midpoint = Math.floor((2*n-1)/2);\n\n    // loop through rows\n    for(let row = 0; row < n; row++) {\n\n        // initialise variable for row string\n        let rowString = '';\n        \n        // loop through columns\n        for(let col = 0; col < 2*n-1; col++) {\n\n            // determine whether to print spaces or #\n            if(midpoint - row <= col && midpoint + row >= col) {\n                rowString += '#';\n            } else {\n                rowString += ' ';\n            }\n            \n        }\n        // print the row\n        console.log(rowString);\n    }\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// observe that the midpoint is at column index (n-1)\n// observe that there are (row) # characters to the left and right of the midpoint\n// observe that there are (n-row-1) spaces to the left and right of the # characters\n// observe that if the column index <= midpoint - row and >= midpoint + row, print # else print spaces\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// observations are accurate"
+          }
+        ]
+      }
+    },
+    {
+      "approachName": "Recursive function",
+      "summary": "Use a recursive function to build the pyramid.",
+      "timeComplexity": "O(n^2)",
+      "spaceComplexity": "O(n^2)",
+      "technique": {
+        "primaryPattern": "recursion",
+        "optimal": false
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// observations are accurate"
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "function pyramid(n: number): void {\n    // add row and stairs to the arguments as we need to compare them in our recursive function\n    \n    // base case: escape the function as max index of rows is n-1\n    \n      // if stairs length === 2n-1, means we are at the last column in the row\n        // output the stairs string\n        // call the function again with the next row index\n    \n      // determine midpoint\n      \n      // determine whether to add a # or a space\n      \n      // call the function again with the updated stairs string\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// observations are accurate"
+          },
+          {
+            "title": "Base case",
+            "explanation": "",
+            "code": "function pyramid(n: number, row = 0, stairs = ''): void {\n    // add row and stairs to the arguments as we need to compare them in our recursive function\n    \n    // base case: escape the function as max index of rows is n-1\n    if (row === n) {\n      return;\n    }\n  \n    // if stairs length === 2n-1, means we are at the last column in the row\n      // output the stairs string\n      // call the function again with the next row index\n  \n    // determine midpoint\n    \n    // determine whether to add a # or a space\n    \n    // call the function again with the updated stairs string\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// observations are accurate"
+          },
+          {
+            "title": "What to do if reach last column",
+            "explanation": "",
+            "code": "function pyramid(n: number, row = 0, stairs = ''): void {\n    // add row and stairs to the arguments as we need to compare them in our recursive function\n    \n    // base case: escape the function as max index of rows is n-1\n    if (row === n) {\n      return;\n    }\n  \n    // if stairs length === 2n-1, means we are at the last column in the row\n    if (stairs.length === 2 * n - 1) {\n      // output the stairs string\n      console.log(stairs);\n      // call the function again with the next row index\n      return pyramid(n, row + 1);\n    }\n  \n    // determine midpoint\n    \n    // determine whether to add a # or a space\n    \n    // call the function again with the updated stairs string\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// observations are accurate"
+          },
+          {
+            "title": "Determine midpoint",
+            "explanation": "",
+            "code": "function pyramid(n: number, row = 0, stairs = ''): void {\n    // add row and stairs to the arguments as we need to compare them in our recursive function\n    \n    // base case: escape the function as max index of rows is n-1\n    if (row === n) {\n      return;\n    }\n  \n    // if stairs length === 2n-1, means we are at the last column in the row\n    if (stairs.length === 2 * n - 1) {\n      // output the stairs string\n      console.log(stairs);\n      // call the function again with the next row index\n      return pyramid(n, row + 1);\n    }\n  \n    // determine midpoint\n    const midpoint = Math.floor((2 * n - 1) / 2);\n    \n    // determine whether to add a # or a space\n    \n    // call the function again with the updated stairs string\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// observations are accurate"
+          },
+          {
+            "title": "Determine # or space",
+            "explanation": "",
+            "code": "function pyramid(n: number, row = 0, stairs = ''): void {\n    // add row and stairs to the arguments as we need to compare them in our recursive function\n    \n    // base case: escape the function as max index of rows is n-1\n    if (row === n) {\n      return;\n    }\n  \n    // if stairs length === 2n-1, means we are at the last column in the row\n    if (stairs.length === 2 * n - 1) {\n      // output the stairs string\n      console.log(stairs);\n      // call the function again with the next row index\n      return pyramid(n, row + 1);\n    }\n  \n    // determine midpoint\n    const midpoint = Math.floor((2 * n - 1) / 2);\n    \n    // determine whether to add a # or a space\n    let add;\n    if (midpoint - row <= stairs.length && midpoint + row >= stairs.length) {\n      add = '#';\n    } else {\n      add = ' ';\n    }\n    \n    // call the function again with the updated stairs string\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// observations are accurate"
+          },
+          {
+            "title": "Call recursive function",
+            "explanation": "",
+            "code": "function pyramid(n: number, row = 0, stairs = ''): void {\n    // add row and stairs to the arguments as we need to compare them in our recursive function\n    \n    // base case: escape the function as max index of rows is n-1\n    if (row === n) {\n      return;\n    }\n  \n    // if stairs length === 2n-1, means we are at the last column in the row\n    if (stairs.length === 2 * n - 1) {\n      // output the stairs string\n      console.log(stairs);\n      // call the function again with the next row index\n      return pyramid(n, row + 1);\n    }\n  \n    // determine midpoint\n    const midpoint = Math.floor((2 * n - 1) / 2);\n    \n    // determine whether to add a # or a space\n    let add;\n    if (midpoint - row <= stairs.length && midpoint + row >= stairs.length) {\n      add = '#';\n    } else {\n      add = ' ';\n    }\n    \n    // call the function again with the updated stairs string\n    pyramid(n, row, stairs + add);\n}\n\n// analyse the problem\n// n = 5\n\n// row  \n// 0   - - - - # - - - -\n// 1   - - - # # # - - -\n// 2   - - # # # # # - -\n// 3   - # # # # # # # -\n// 4   # # # # # # # # #\n// col 0 1 2 3 4 5 6 7 8\n\n// analyse another example\n// n=4\n// row\n// 0   - - - # - - -\n// 1   - - # # # - -\n// 2   - # # # # # -\n// 3   # # # # # # #\n// col 0 1 2 3 4 5 6\n\n// observations are accurate"
+          }
+        ]
+      }
+    }
+  ]
+}

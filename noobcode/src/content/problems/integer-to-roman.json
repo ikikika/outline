@@ -1,0 +1,190 @@
+{
+  "slug": "integer-to-roman",
+  "title": "Integer to Roman",
+  "order": 5,
+  "date": "2026-09-20",
+  "visible": true,
+  "difficulty": "medium",
+  "tags": [
+    "math",
+    "string"
+  ],
+  "patterns": [
+    "greedy"
+  ],
+  "description": "Seven different symbols represent Roman numerals with the following values:\n\n| Symbol | Value |\n| --- | --- |\n| I | 1 |\n| V | 5 |\n| X | 10 |\n| L | 50 |\n| C | 100 |\n| D | 500 |\n| M | 1000 |\n\nRoman numerals are formed by appending the conversions of decimal place values from highest to lowest. Converting a decimal place value into a Roman numeral follows these rules:\n\n- If the value does not start with 4 or 9, select the symbol of the maximal value that can be subtracted from the input, append that symbol to the result, subtract its value, and convert the remainder.\n- If the value starts with 4 or 9, use the subtractive form: 4 (`IV`), 9 (`IX`), 40 (`XL`), 90 (`XC`), 400 (`CD`), and 900 (`CM`).\n- Only powers of 10 (`I`, `X`, `C`, `M`) can be appended consecutively at most 3 times. You cannot append 5 (`V`), 50 (`L`), or 500 (`D`) multiple times.\n\nGiven an integer, convert it to a Roman numeral.",
+  "constraints": [
+    "1 <= num <= 3999"
+  ],
+  "examples": [
+    {
+      "input": "num = 3749",
+      "output": "\"MMMDCCXLIX\"",
+      "explanation": "3000 = MMM, 700 = DCC, 40 = XL, 9 = IX"
+    },
+    {
+      "input": "num = 58",
+      "output": "\"LVIII\"",
+      "explanation": "50 = L, 8 = VIII"
+    },
+    {
+      "input": "num = 1994",
+      "output": "\"MCMXCIV\"",
+      "explanation": "1000 = M, 900 = CM, 90 = XC, 4 = IV"
+    }
+  ],
+  "functionName": {
+    "python": "int_to_roman",
+    "javascript": "intToRoman",
+    "typescript": "intToRoman"
+  },
+  "starterCode": {
+    "python": "def int_to_roman(num):\n    # Return the Roman numeral string.\n    pass\n",
+    "javascript": "function intToRoman(num) {\n  // Return the Roman numeral string.\n}\n",
+    "typescript": "function intToRoman(num: number): string {\n  // Return the Roman numeral string.\n  return '';\n}\n"
+  },
+  "tests": [
+    {
+      "name": "example: 3749",
+      "args": [
+        3749
+      ],
+      "expected": "MMMDCCXLIX"
+    },
+    {
+      "name": "example: 58",
+      "args": [
+        58
+      ],
+      "expected": "LVIII"
+    },
+    {
+      "name": "example: 1994",
+      "args": [
+        1994
+      ],
+      "expected": "MCMXCIV"
+    },
+    {
+      "name": "smallest input",
+      "args": [
+        1
+      ],
+      "expected": "I",
+      "hidden": true
+    },
+    {
+      "name": "subtractive forms",
+      "args": [
+        4
+      ],
+      "expected": "IV",
+      "hidden": true
+    },
+    {
+      "name": "nine",
+      "args": [
+        9
+      ],
+      "expected": "IX",
+      "hidden": true
+    },
+    {
+      "name": "largest input",
+      "args": [
+        3999
+      ],
+      "expected": "MMMCMXCIX",
+      "hidden": true
+    }
+  ],
+  "solutions": [
+    {
+      "approachName": "Place-value lookup",
+      "summary": "Split the number into thousands, hundreds, tens, and ones, then look up each digit in a prebuilt Roman table.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "technique": {
+        "primaryPattern": "simulation",
+        "optimal": false,
+        "signature": {
+          "maxLoopDepth": 0,
+          "usesHashStructure": false,
+          "usesSorting": false,
+          "usesRecursion": false,
+          "twoPointer": false
+        }
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function intToRoman(num: number): string {\n  return '';\n}\n"
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "function intToRoman(num: number): string {\n  // build lookup tables for each place value (thousands, hundreds, tens, ones)\n  // each table maps digit 0–9 to its Roman form for that place\n\n  // pick the entry for each digit and concatenate them\n\n  return '';\n}\n\n// place-value idea\n// 1994 → thousands:1, hundreds:9, tens:9, ones:4\n//        M           CM           XC         IV  → MCMXCIV\n"
+          },
+          {
+            "title": "Build lookup tables",
+            "explanation": "",
+            "code": "function intToRoman(num: number): string {\n  // build lookup tables for each place value (thousands, hundreds, tens, ones)\n  // each table maps digit 0–9 to its Roman form for that place\n  const thousands = ['', 'M', 'MM', 'MMM'];\n  const hundreds = ['', 'C', 'CC', 'CCC', 'CD', 'D', 'DC', 'DCC', 'DCCC', 'CM'];\n  const tens = ['', 'X', 'XX', 'XXX', 'XL', 'L', 'LX', 'LXX', 'LXXX', 'XC'];\n  const ones = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];\n\n  // pick the entry for each digit and concatenate them\n\n  return '';\n}\n\n// place-value idea\n// 1994 → thousands:1, hundreds:9, tens:9, ones:4\n//        M           CM           XC         IV  → MCMXCIV\n"
+          },
+          {
+            "title": "Index and concatenate",
+            "explanation": "",
+            "code": "function intToRoman(num: number): string {\n  // build lookup tables for each place value (thousands, hundreds, tens, ones)\n  // each table maps digit 0–9 to its Roman form for that place\n  const thousands = ['', 'M', 'MM', 'MMM'];\n  const hundreds = ['', 'C', 'CC', 'CCC', 'CD', 'D', 'DC', 'DCC', 'DCCC', 'CM'];\n  const tens = ['', 'X', 'XX', 'XXX', 'XL', 'L', 'LX', 'LXX', 'LXXX', 'XC'];\n  const ones = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];\n\n  // pick the entry for each digit and concatenate them\n  return (\n    thousands[Math.floor(num / 1000)] +\n    hundreds[Math.floor((num % 1000) / 100)] +\n    tens[Math.floor((num % 100) / 10)] +\n    ones[num % 10]\n  );\n}\n\n// place-value idea\n// 1994 → thousands:1, hundreds:9, tens:9, ones:4\n//        M           CM           XC         IV  → MCMXCIV\n"
+          }
+        ]
+      }
+    },
+    {
+      "approachName": "Greedy mapping",
+      "summary": "Walk a list of Roman values from largest to smallest, greedily appending each symbol while it still fits.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "technique": {
+        "primaryPattern": "greedy",
+        "optimal": true,
+        "signature": {
+          "maxLoopDepth": 2,
+          "usesHashStructure": false,
+          "usesSorting": false,
+          "usesRecursion": false,
+          "twoPointer": false
+        }
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function intToRoman(num: number): string {\n  return '';\n}\n"
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "function intToRoman(num: number): string {\n  // list every Roman value from largest to smallest (including subtractive forms)\n  // keep a parallel list of the matching symbols\n\n  // walk the lists greedily:\n  //   while the current value still fits in num, append its symbol and subtract\n\n  return '';\n}\n\n// greedy idea\n// 1994 ≥ 1000 → append M,  num = 994\n//  994 ≥  900 → append CM, num = 94\n//   94 ≥   90 → append XC, num = 4\n//    4 ≥    4 → append IV, num = 0  → MCMXCIV\n"
+          },
+          {
+            "title": "Define value symbol lists",
+            "explanation": "",
+            "code": "function intToRoman(num: number): string {\n  // list every Roman value from largest to smallest (including subtractive forms)\n  // keep a parallel list of the matching symbols\n  const values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];\n  const symbols = ['M', 'CM', 'D', 'CD', 'C', 'XC', 'L', 'XL', 'X', 'IX', 'V', 'IV', 'I'];\n\n  // walk the lists greedily:\n  //   while the current value still fits in num, append its symbol and subtract\n\n  return '';\n}\n\n// greedy idea\n// 1994 ≥ 1000 → append M,  num = 994\n//  994 ≥  900 → append CM, num = 94\n//   94 ≥   90 → append XC, num = 4\n//    4 ≥    4 → append IV, num = 0  → MCMXCIV\n"
+          },
+          {
+            "title": "Loop over values",
+            "explanation": "",
+            "code": "function intToRoman(num: number): string {\n  // list every Roman value from largest to smallest (including subtractive forms)\n  // keep a parallel list of the matching symbols\n  const values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];\n  const symbols = ['M', 'CM', 'D', 'CD', 'C', 'XC', 'L', 'XL', 'X', 'IX', 'V', 'IV', 'I'];\n\n  // walk the lists greedily:\n  //   while the current value still fits in num, append its symbol and subtract\n  let result = '';\n  for (let i = 0; i < values.length; i++) {\n    // while the current value still fits...\n  }\n\n  return result;\n}\n\n// greedy idea\n// 1994 ≥ 1000 → append M,  num = 994\n//  994 ≥  900 → append CM, num = 94\n//   94 ≥   90 → append XC, num = 4\n//    4 ≥    4 → append IV, num = 0  → MCMXCIV\n"
+          },
+          {
+            "title": "Append while value fits",
+            "explanation": "",
+            "code": "function intToRoman(num: number): string {\n  // list every Roman value from largest to smallest (including subtractive forms)\n  // keep a parallel list of the matching symbols\n  const values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];\n  const symbols = ['M', 'CM', 'D', 'CD', 'C', 'XC', 'L', 'XL', 'X', 'IX', 'V', 'IV', 'I'];\n\n  // walk the lists greedily:\n  //   while the current value still fits in num, append its symbol and subtract\n  let result = '';\n  for (let i = 0; i < values.length; i++) {\n    while (num >= values[i]) {\n      result += symbols[i];\n      num -= values[i];\n    }\n  }\n\n  return result;\n}\n\n// greedy idea\n// 1994 ≥ 1000 → append M,  num = 994\n//  994 ≥  900 → append CM, num = 94\n//   94 ≥   90 → append XC, num = 4\n//    4 ≥    4 → append IV, num = 0  → MCMXCIV\n"
+          }
+        ]
+      }
+    }
+  ]
+}

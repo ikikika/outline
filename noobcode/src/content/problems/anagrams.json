@@ -1,0 +1,163 @@
+{
+  "slug": "anagrams",
+  "title": "Anagrams",
+  "order": 1,
+  "date": "2026-09-19",
+  "visible": true,
+  "difficulty": "easy",
+  "tags": [],
+  "patterns": [
+    "hash-map", 
+    "sorting"
+  ],
+  "description": "Check to see if two provided strings are anagrams of eachother. One string is an anagram of another if it uses the same characters in the same quantity. Only consider characters, not spaces or punctuation.  Consider capital letters to be the same as lower case",
+  "constraints": [],
+  "examples": [
+    {
+      "input": "rail safety, fairy tales",
+      "output": "true"
+    },
+    {
+      "input": "'RAIL! SAFETY!', 'fairy tales'",
+      "output": "true"
+    },
+    {
+      "input": "Hi there, 'Bye there'",
+      "output": "false"
+    }
+  ],
+  "functionName": {
+    "python": "anagrams",
+    "javascript": "anagrams",
+    "typescript": "anagrams"
+  },
+  "starterCode": {
+    "python": "def anagrams(string1, string2):\n    # Return false'\n    pass\n",
+    "javascript": "function anagrams(string1, string2) {\n  // Return false'\n}\n",
+    "typescript": "function anagrams(string1: string, string2: string): boolean {\n  return false;\n}\n"
+  },
+  "tests": [
+    {
+      "name": "'hello' is an anagram of 'llohe'",
+      "args": [
+        "hello",
+        "llohe"
+      ],
+      "expected": true
+    },
+    {
+      "name": "'Whoa! Hi!' is an anagram of 'Hi! Whoa!'",
+      "args": [
+        "Whoa! Hi!",
+        "Hi! Whoa!"
+      ],
+      "expected": true
+    },
+    {
+      "name": "'One One' is not an anagram of 'Two two two'",
+      "args": [
+        "One One",
+        "Two two two"
+      ],
+      "expected": false
+    },
+    {
+      "name": "'A tree, a life, a bench' is not an anagram of 'A tree, a fence, a yard'",
+      "args": [
+        "A tree, a life, a bench",
+        "A tree, a fence, a yard"
+      ],
+      "expected": false
+    }
+  ],
+  "solutions": [
+    {
+      "approachName": "Character Map",
+      "summary": "Build character frequency maps for both strings, then compare them to check for equal character counts.",
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "technique": {
+        "primaryPattern": "hash-map",
+        "optimal": true
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function anagrams(string1: string, string2: string): boolean {\n  return false;\n}\n\n// understand the problem\n// we need to check if two strings are anagrams of each other\n// anagrams are strings that have the same characters in the same quantity\n// only consider characters, not spaces or punctuation\n// consider capital letters to be the same as lower case\n\n// ultimately, check if 2 strings have the same character counts"
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "// make a common helper function to build a character map\n\n  // convert all alphanumeric characters to lowercase and remove non-alphanumeric characters\n\n  // loop through all the characters in the string using a for of loop\n\n    // if the character is not in the map, add it to the map with a value of 1\n\n    // else increment the value of the character in the map\n\nfunction anagrams(string1: string, string2: string): boolean {\n  // build character maps for both strings\n\n  // compare the character maps\n\n  // if length of character maps are not the same, return false\n\n  // loop through the first character map\n\n    // if the count of the character in the first character map is not the same as the count of the character in the second character map, return false\n    // we only need to check the count and not the characters because if the character does not exist in the second character map, it will automatically return false\n\n  // if we make it through the loop, return true\n  return true;\n}\n\n// understand the problem\n// we need to check if two strings are anagrams of each other\n// anagrams are strings that have the same characters in the same quantity\n// only consider characters, not spaces or punctuation\n// consider capital letters to be the same as lower case\n\n// ultimately, check if 2 strings have the same character counts"
+          },
+          {
+            "title": "Starter for helper function",
+            "explanation": "",
+            "code": "// make a common helper function to build a character map\nfunction buildCharacterMap(string: string): Record<string, number> {\n  const characterMap: Record<string, number> = {};\n\n  // convert all alphanumeric characters to lowercase and remove non-alphanumeric characters\n  const cleanedString = string.replace(/[^\\w]/g, '').toLowerCase(); // w = word character (alphanumeric and underscore)\n\n  // loop through all the characters in the string using a for of loop\n\n    // if the character is not in the map, add it to the map with a value of 1\n\n    // else increment the value of the character in the map\n\n  return characterMap;\n}\n\nfunction anagrams(string1: string, string2: string): boolean {\n  // build character maps for both strings\n\n  // compare the character maps\n\n  // if length of character maps are not the same, return false\n\n  // loop through the first character map\n\n    // if the count of the character in the first character map is not the same as the count of the character in the second character map, return false\n    // we only need to check the count and not the characters because if the character does not exist in the second character map, it will automatically return false\n\n  // if we make it through the loop, return true\n  return true;\n}\n\n// understand the problem\n// we need to check if two strings are anagrams of each other\n// anagrams are strings that have the same characters in the same quantity\n// only consider characters, not spaces or punctuation\n// consider capital letters to be the same as lower case\n\n// ultimately, check if 2 strings have the same character counts\n\n// steps to build a regex\n// /     /g\n// /[   ]/g\n// /[^\\w]/g"
+          },
+          {
+            "title": "Build helper function",
+            "explanation": "",
+            "code": "// make a common helper function to build a character map\nfunction buildCharacterMap(string: string): Record<string, number> {\n  const characterMap: Record<string, number> = {};\n\n  // convert all alphanumeric characters to lowercase and remove non-alphanumeric characters\n  const cleanedString = string.replace(/[^\\w]/g, '').toLowerCase(); // w = word character (alphanumeric and underscore)\n\n  // loop through all the characters in the string using a for of loop\n  for (let char of cleanedString) {\n\n    // if the character is not in the map, add it to the map with a value of 1\n    if(!characterMap[char]) {\n      characterMap[char] = 1;\n    } else {\n      // else increment the value of the character in the map\n      characterMap[char]++;\n    }\n    \n  }\n\n  return characterMap;\n}\n\nfunction anagrams(string1: string, string2: string): boolean {\n  // build character maps for both strings\n\n  // compare the character maps\n\n  // if length of character maps are not the same, return false\n\n  // loop through the first character map\n\n    // if the count of the character in the first character map is not the same as the count of the character in the second character map, return false\n    // we only need to check the count and not the characters because if the character does not exist in the second character map, it will automatically return false\n\n  // if we make it through the loop, return true\n  return true;\n}\n\n// understand the problem\n// we need to check if two strings are anagrams of each other\n// anagrams are strings that have the same characters in the same quantity\n// only consider characters, not spaces or punctuation\n// consider capital letters to be the same as lower case\n\n// ultimately, check if 2 strings have the same character counts\n\n// steps to build a regex\n// /     /g\n// /[   ]/g\n// /[^\\w]/g"
+          },
+          {
+            "title": "Rewrite if clause in helper function",
+            "explanation": "",
+            "code": "// make a common helper function to build a character map\nfunction buildCharacterMap(string: string): Record<string, number> {\n  const characterMap: Record<string, number> = {};\n\n  // convert all alphanumeric characters to lowercase and remove non-alphanumeric characters\n  const cleanedString = string.replace(/[^\\w]/g, '').toLowerCase(); // w = word character (alphanumeric and underscore)\n\n  // loop through all the characters in the string using a for of loop\n  for (let char of cleanedString) {\n\n    // if the character is not in the map, add it to the map with a value of 1\n    // else increment the value of the character in the map\n    characterMap[char] = characterMap[char] + 1 || 1;\n    \n  }\n\n  return characterMap;\n}\n\nfunction anagrams(string1: string, string2: string): boolean {\n  // build character maps for both strings\n\n  // compare the character maps\n\n  // if length of character maps are not the same, return false\n\n  // loop through the first character map\n\n    // if the count of the character in the first character map is not the same as the count of the character in the second character map, return false\n    // we only need to check the count and not the characters because if the character does not exist in the second character map, it will automatically return false\n\n  // if we make it through the loop, return true\n  return true;\n}\n\n// understand the problem\n// we need to check if two strings are anagrams of each other\n// anagrams are strings that have the same characters in the same quantity\n// only consider characters, not spaces or punctuation\n// consider capital letters to be the same as lower case\n\n// ultimately, check if 2 strings have the same character counts\n\n// steps to build a regex\n// /     /g\n// /[   ]/g\n// /[^\\w]/g"
+          },
+          {
+            "title": "Build character maps",
+            "explanation": "",
+            "code": "// make a common helper function to build a character map\nfunction buildCharacterMap(string: string): Record<string, number> {\n  const characterMap: Record<string, number> = {};\n\n  // convert all alphanumeric characters to lowercase and remove non-alphanumeric characters\n  const cleanedString = string.replace(/[^\\w]/g, '').toLowerCase(); // w = word character (alphanumeric and underscore)\n\n  // loop through all the characters in the string using a for of loop\n  for (let char of cleanedString) {\n\n    // if the character is not in the map, add it to the map with a value of 1\n    // else increment the value of the character in the map\n    characterMap[char] = characterMap[char] + 1 || 1;\n    \n  }\n\n  return characterMap;\n}\n\nfunction anagrams(string1: string, string2: string): boolean {\n  // build character maps for both strings\n  const charMapA = buildCharacterMap(string1);\n  const charMapB = buildCharacterMap(string2);\n\n  // compare the character maps\n\n  // if length of character maps are not the same, return false\n\n  // loop through the first character map\n\n    // if the count of the character in the first character map is not the same as the count of the character in the second character map, return false\n    // we only need to check the count and not the characters because if the character does not exist in the second character map, it will automatically return false\n\n  // if we make it through the loop, return true\n  return true;\n}\n\n// understand the problem\n// we need to check if two strings are anagrams of each other\n// anagrams are strings that have the same characters in the same quantity\n// only consider characters, not spaces or punctuation\n// consider capital letters to be the same as lower case\n\n// ultimately, check if 2 strings have the same character counts\n\n// steps to build a regex\n// /     /g\n// /[   ]/g\n// /[^\\w]/g"
+          },
+          {
+            "title": "Compare lengths of character maps",
+            "explanation": "",
+            "code": "// make a common helper function to build a character map\nfunction buildCharacterMap(string: string): Record<string, number> {\n  const characterMap: Record<string, number> = {};\n\n  // convert all alphanumeric characters to lowercase and remove non-alphanumeric characters\n  const cleanedString = string.replace(/[^\\w]/g, '').toLowerCase(); // w = word character (alphanumeric and underscore)\n\n  // loop through all the characters in the string using a for of loop\n  for (let char of cleanedString) {\n\n    // if the character is not in the map, add it to the map with a value of 1\n    // else increment the value of the character in the map\n    characterMap[char] = characterMap[char] + 1 || 1;\n    \n  }\n\n  return characterMap;\n}\n\nfunction anagrams(string1: string, string2: string): boolean {\n  // build character maps for both strings\n  const charMapA = buildCharacterMap(string1);\n  const charMapB = buildCharacterMap(string2);\n\n  // compare the character maps\n  if (Object.keys(charMapA).length !== Object.keys(charMapB).length) {\n\n    // if length of character maps are not the same, return false\n    return false;\n  }\n  \n  // loop through the first character map\n\n    // if the count of the character in the first character map is not the same as the count of the character in the second character map, return false\n    // we only need to check the count and not the characters because if the character does not exist in the second character map, it will automatically return false\n\n  // if we make it through the loop, return true\n  return true;\n}\n\n// understand the problem\n// we need to check if two strings are anagrams of each other\n// anagrams are strings that have the same characters in the same quantity\n// only consider characters, not spaces or punctuation\n// consider capital letters to be the same as lower case\n\n// ultimately, check if 2 strings have the same character counts\n\n// steps to build a regex\n// /     /g\n// /[   ]/g\n// /[^\\w]/g"
+          },
+          {
+            "title": "Compare character counts in character maps",
+            "explanation": "",
+            "code": "// make a common helper function to build a character map\nfunction buildCharacterMap(string: string): Record<string, number> {\n  const characterMap: Record<string, number> = {};\n\n  // convert all alphanumeric characters to lowercase and remove non-alphanumeric characters\n  const cleanedString = string.replace(/[^\\w]/g, '').toLowerCase(); // w = word character (alphanumeric and underscore)\n\n  // loop through all the characters in the string using a for of loop\n  for (let char of cleanedString) {\n\n    // if the character is not in the map, add it to the map with a value of 1\n    // else increment the value of the character in the map\n    characterMap[char] = characterMap[char] + 1 || 1;\n    \n  }\n\n  return characterMap;\n}\n\nfunction anagrams(string1: string, string2: string): boolean {\n  // build character maps for both strings\n  const charMapA = buildCharacterMap(string1);\n  const charMapB = buildCharacterMap(string2);\n\n  // compare the character maps\n  if (Object.keys(charMapA).length !== Object.keys(charMapB).length) {\n\n    // if length of character maps are not the same, return false\n    return false;\n  }\n  \n  // loop through the first character map\n  for (let char in charMapA) {\n\n    // if the count of the character in the first character map is not the same as the count of the character in the second character map, return false\n    // we only need to check the count and not the characters because if the character does not exist in the second character map, it will automatically return false\n    if (charMapA[char] !== charMapB[char]) {\n      return false;\n    }\n  }\n\n  // if we make it through the loop, return true\n  return true;\n}\n\n// understand the problem\n// we need to check if two strings are anagrams of each other\n// anagrams are strings that have the same characters in the same quantity\n// only consider characters, not spaces or punctuation\n// consider capital letters to be the same as lower case\n\n// ultimately, check if 2 strings have the same character counts\n\n// steps to build a regex\n// /     /g\n// /[   ]/g\n// /[^\\w]/g"
+          }
+        ]
+      }
+    },
+    {
+      "approachName": "JS Sort Function",
+      "summary": "Clean both strings of any non-alphanumeric characters, convert to lowercase, sort the strings, and compare the sorted strings.",
+      "timeComplexity": "O(n log n)",
+      "spaceComplexity": "O(n)",
+      "technique": {
+        "primaryPattern": "sorting",
+        "optimal": false
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function anagrams(string1: string, string2: string): boolean {\n  return false;\n}\n\n// understand the problem\n// we need to check if two strings are anagrams of each other\n// anagrams are strings that have the same characters in the same quantity\n// only consider characters, not spaces or punctuation\n// consider capital letters to be the same as lower case\n\n// clean both strings of any non-alphanumeric characters\n// convert to lowercase\n// sort the strings\n// compare the sorted strings"
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "// helper function to clean a string\n\n  // remove any non-alphanumeric characters\n  // convert to lowercase\n  // split into an array\n  // sort the array\n  // join the array back into a string\n\nfunction anagrams(string1: string, string2: string): boolean {\n  // clean and compare the strings\n  return false;\n}\n\n// understand the problem\n// we need to check if two strings are anagrams of each other\n// anagrams are strings that have the same characters in the same quantity\n// only consider characters, not spaces or punctuation\n// consider capital letters to be the same as lower case\n\n// clean both strings of any non-alphanumeric characters\n// convert to lowercase\n// sort the strings\n// compare the sorted strings"
+          },
+          {
+            "title": "Build helper function",
+            "explanation": "",
+            "code": "// helper function to clean a string\nfunction cleanString(str: string): string {\n\n  // remove any non-alphanumeric characters\n  return str.replace(/[^\\w]/g, '')\n  // convert to lowercase\n  .toLowerCase()\n  // split into an array\n  .split('')\n  // sort the array\n  .sort()\n  // join the array back into a string\n  .join('')\n}\n\nfunction anagrams(string1: string, string2: string): boolean {\n  // clean and compare the strings\n  return false;\n}\n\n// understand the problem\n// we need to check if two strings are anagrams of each other\n// anagrams are strings that have the same characters in the same quantity\n// only consider characters, not spaces or punctuation\n// consider capital letters to be the same as lower case\n\n// clean both strings of any non-alphanumeric characters\n// convert to lowercase\n// sort the strings\n// compare the sorted strings"
+          },
+          {
+            "title": "Clean and compare both strings",
+            "explanation": "",
+            "code": "// helper function to clean a string\nfunction cleanString(str: string): string {\n\n  // remove any non-alphanumeric characters\n  return str.replace(/[^\\w]/g, '')\n  // convert to lowercase\n  .toLowerCase()\n  // split into an array\n  .split('')\n  // sort the array\n  .sort()\n  // join the array back into a string\n  .join('')\n}\n\nfunction anagrams(string1: string, string2: string): boolean {\n  // clean and compare the strings\n  return cleanString(string1) === cleanString(string2);\n}\n\n// understand the problem\n// we need to check if two strings are anagrams of each other\n// anagrams are strings that have the same characters in the same quantity\n// only consider characters, not spaces or punctuation\n// consider capital letters to be the same as lower case\n\n// clean both strings of any non-alphanumeric characters\n// convert to lowercase\n// sort the strings\n// compare the sorted strings"
+          }
+        ]
+      }
+    }
+  ]
+}

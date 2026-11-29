@@ -1,0 +1,132 @@
+{
+  "slug": "printing-steps",
+  "title": "Printing Steps",
+  "order": 1,
+  "date": "2026-09-19",
+  "visible": true,
+  "difficulty": "easy",
+  "tags": [],
+  "patterns": [
+    "brute-force",
+    "recursion"
+  ],
+  "description": "Write a function that accepts a positive number N.  The function should console log a step shape with N levels using the # character.  Make sure the step has spaces on the right side!",
+  "constraints": [],
+  "compare": "stdout",
+  "examples": [
+    {
+      "input": "steps(2)",
+      "output": "\n# \n##"
+    },
+    {
+      "input": "steps(3)",
+      "output": "\n#  \n## \n###"
+    }
+  ],
+  "functionName": {
+    "python": "steps",
+    "javascript": "steps",
+    "typescript": "steps"
+  },
+  "starterCode": {
+    "python": "def steps(n):\n    # Print the steps shape.\n    pass\n",
+    "javascript": "function steps(n) {\n  // Print the steps shape.\n}\n",
+    "typescript": "function steps(n: number): void {\n  // Print the steps shape.\n}\n"
+  },
+  "tests": [
+    {
+      "name": "prints the steps shape for n = 2",
+      "args": [
+        2
+      ],
+      "expected": "# \n##"
+    },
+    {
+      "name": "prints the steps shape for n = 3",
+      "args": [
+        3
+      ],
+      "expected": "#  \n## \n###"
+    }
+  ],
+  "solutions": [
+    {
+      "approachName": "Nested loops",
+      "summary": "Use two nested loops to print the steps shape.",
+      "timeComplexity": "O(n^2)",
+      "spaceComplexity": "O(n)",
+      "technique": {
+        "primaryPattern": "brute-force",
+        "optimal": true
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function steps(n: number): void {\n  console.log('');\n}\n\n// analyse the problem\n// output should have n rows and n columns\n// each row should have n # characters and n - i spaces\n\n// row  \n// 0    #\n// 1    #  #\n// 2    #  #  #\n// 3    #  #  #  #\n// col `0  1  2  3\n\n// observe that if column index is less than or equal to row index, print #\n\n// we can write 2 loops, \n  // 1 to loop through rows \n  // 1 to loop through columns within rows\n// as we loop through columns\n  // if column index is less than or equal to row index, print #\n  // otherwise print a space\n// after each row, print a new line\n\n\n"
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "function steps(n: number): void {\n  // loop through n rows\n\n    // initialize an empty string to store the row, \"stairs\"\n  \n    // loop through n columns within each row\n\n      // if column index is less than or equal to row index, \n        \n        // add # to stairs\n        \n        // otherwise add a space to stairs\n  \n     // print the row\n  console.log('');\n}\n\n// analyse the problem\n// output should have n rows and n columns\n// each row should have n # characters and n - i spaces\n\n// row  \n// 0    #\n// 1    #  #\n// 2    #  #  #\n// 3    #  #  #  #\n// col `0  1  2  3\n\n// observe that if column index is less than or equal to row index, print #\n\n// we can write 2 loops, \n  // 1 to loop through rows \n  // 1 to loop through columns within rows\n// as we loop through columns\n  // if column index is less than or equal to row index, print #\n  // otherwise print a space\n// after each row, print a new line\n\n\n"
+          },
+          {
+            "title": "Loop through rows",
+            "explanation": "",
+            "code": "function steps(n: number): void {\n  // loop through n rows\n  for (let row = 0; row < n; row++) {\n\n    // initialize an empty string to store the row, \"stairs\"\n    let stairs = '';\n  \n    // loop through n columns within each row\n\n      // if column index is less than or equal to row index, \n        \n        // add # to stairs\n        \n        // otherwise add a space to stairs\n  \n     // print the row\n    console.log(stairs);\n  }\n}\n\n// analyse the problem\n// output should have n rows and n columns\n// each row should have n # characters and n - i spaces\n\n// row  \n// 0    #\n// 1    #  #\n// 2    #  #  #\n// 3    #  #  #  #\n// col `0  1  2  3\n\n// observe that if column index is less than or equal to row index, print #\n\n// we can write 2 loops, \n  // 1 to loop through rows \n  // 1 to loop through columns within rows\n// as we loop through columns\n  // if column index is less than or equal to row index, print #\n  // otherwise print a space\n// after each row, print a new line\n\n\n"
+          },
+          {
+            "title": "Loop through columns",
+            "explanation": "",
+            "code": "function steps(n: number): void {\n  // loop through n rows\n  for (let row = 0; row < n; row++) {\n\n    // initialize an empty string to store the row, \"stairs\"\n    let stairs = '';\n  \n    // loop through n columns within each row\n    for (let column = 0; column < n; column++) {\n\n      // if column index is less than or equal to row index, \n        \n        // add # to stairs\n        \n        // otherwise add a space to stairs\n    }\n\n     // print the row\n    console.log(stairs);\n  }\n}\n\n// analyse the problem\n// output should have n rows and n columns\n// each row should have n # characters and n - i spaces\n\n// row  \n// 0    #\n// 1    #  #\n// 2    #  #  #\n// 3    #  #  #  #\n// col `0  1  2  3\n\n// observe that if column index is less than or equal to row index, print #\n\n// we can write 2 loops, \n  // 1 to loop through rows \n  // 1 to loop through columns within rows\n// as we loop through columns\n  // if column index is less than or equal to row index, print #\n  // otherwise print a space\n// after each row, print a new line\n\n\n"
+          },
+          {
+            "title": "Decide character to render",
+            "explanation": "",
+            "code": "function steps(n: number): void {\n  // loop through n rows\n  for (let row = 0; row < n; row++) {\n\n    // initialize an empty string to store the row, \"stairs\"\n    let stairs = '';\n  \n    // loop through n columns within each row\n    for (let column = 0; column < n; column++) {\n\n      // if column index is less than or equal to row index, \n        if (column <= row) {\n          \n          // add # to stairs\n          stairs += '#';\n\n        } else {\n          // otherwise add a space to stairs\n          stairs += ' ';\n        }\n    }\n\n     // print the row\n    console.log(stairs);\n  }\n}\n\n// analyse the problem\n// output should have n rows and n columns\n// each row should have n # characters and n - i spaces\n\n// row  \n// 0    #\n// 1    #  #\n// 2    #  #  #\n// 3    #  #  #  #\n// col `0  1  2  3\n\n// observe that if column index is less than or equal to row index, print #\n\n// we can write 2 loops, \n  // 1 to loop through rows \n  // 1 to loop through columns within rows\n// as we loop through columns\n  // if column index is less than or equal to row index, print #\n  // otherwise print a space\n// after each row, print a new line\n\n\n"
+          }
+        ]
+      }
+    },
+    {
+      "approachName": "Recursive function",
+      "summary": "Use a recursive function to print the steps shape.",
+      "timeComplexity": "O(n^2)",
+      "spaceComplexity": "O(n^2)",
+      "technique": {
+        "primaryPattern": "recursion",
+        "optimal": false
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function steps(n: number): void {\n  console.log('');\n}\n\n// analyse the problem\n// output should have n rows and n columns\n// each row should have n # characters and n - i spaces\n\n// row  \n// 0    #\n// 1    #  #\n// 2    #  #  #\n// 3    #  #  #  #\n// col `0  1  2  3\n\n// observe that we should end the problem if we hit n rows\n// observe that if stairs length === n, we are at the end of the row\n// observe that if stairs length <= row, \n  // we should add a # to stairs\n  // otherwise we should add a space to stairs\n\n// how recursive functions work\n// function printNumber(n: number): void { // always initialise optional argument\n//\n//  // always include a base case\n//  // decide if theres no more work and stop the recursion\n//   if (n === 0) {  \n//     return;\n//   }\n//\n//   console.log(n);\n//   printNumber(n - 1); // must make sure the argument is changed\n// }\n\n// printNumber(5);"
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "function steps(n: number): void { \n  // we need to add row and stairs to the arguments as we need to compare them\n\n  // base case: return if n is equal to row index. means we reach the end of the problem\n\n  // if n === stairs.length, means we are at the end of the row\n    // print stairs\n    // call the function again with the next row index\n\n  // if column (stairs.length) is <= row index, means not at the end of the row \n    // update stairs, add a #\n    // otherwise update stairs, add a space\n\n  // call the function again at the current row with the updated stairs string\n\n  console.log('');\n}\n\n// analyse the problem\n// output should have n rows and n columns\n// each row should have n # characters and n - i spaces\n\n// row  \n// 0    #\n// 1    #  #\n// 2    #  #  #\n// 3    #  #  #  #\n// col `0  1  2  3\n\n// observe that we should end the problem if we hit n rows\n// observe that if stairs length === n, we are at the end of the row\n// observe that if stairs length <= row, \n  // we should add a # to stairs\n  // otherwise we should add a space to stairs\n\n// how recursive functions work\n// function printNumber(n: number): void { // always initialise optional argument\n//\n//  // always include a base case\n//  // decide if theres no more work and stop the recursion\n//   if (n === 0) {  \n//     return;\n//   }\n//\n//   console.log(n);\n//   printNumber(n - 1); // must make sure the argument is changed\n// }\n\n// printNumber(5);"
+          },
+          {
+            "title": "Base case",
+            "explanation": "",
+            "code": "function steps(n: number, row: number = 0, stairs: string = ''): void { \n  // we need to add row and stairs to the arguments as we need to compare them\n  \n  // base case: return if n is equal to row index. means we reach the end of the problem\n  if (n === row) {\n    return;\n  }\n\n  // if n === stairs.length, means we are at the end of the row\n    // print stairs\n    // call the function again with the next row index\n\n  // if column (stairs.length) is <= row index, means not at the end of the row \n    // update stairs, add a #\n    // otherwise update stairs, add a space\n\n  // call the function again at the current row with the updated stairs string\n\n  console.log('');\n}\n\n// analyse the problem\n// output should have n rows and n columns\n// each row should have n # characters and n - i spaces\n\n// row  \n// 0    #\n// 1    #  #\n// 2    #  #  #\n// 3    #  #  #  #\n// col `0  1  2  3\n\n// observe that we should end the problem if we hit n rows\n// observe that if stairs length === n, we are at the end of the row\n// observe that if stairs length <= row, \n  // we should add a # to stairs\n  // otherwise we should add a space to stairs\n\n// how recursive functions work\n// function printNumber(n: number): void { // always initialise optional argument\n//\n//  // always include a base case\n//  // decide if theres no more work and stop the recursion\n//   if (n === 0) {  \n//     return;\n//   }\n//\n//   console.log(n);\n//   printNumber(n - 1); // must make sure the argument is changed\n// }\n\n// printNumber(5);"
+          },
+          {
+            "title": "End of row check",
+            "explanation": "",
+            "code": "function steps(n: number, row: number = 0, stairs: string = ''): void { \n  // we need to add row and stairs to the arguments as we need to compare them\n  \n  // base case: return if n is equal to row index. means we reach the end of the problem\n  if (n === row) {\n    return;\n  }\n\n  // if n === stairs.length, means we are at the end of the row\n  if (n === stairs.length) {\n    // print stairs\n    console.log(stairs);\n    // call the function again with the next row index\n    return steps(n, row + 1);\n  }\n\n  // if column (stairs.length) is <= row index, means not at the end of the row \n    // update stairs, add a #\n    // otherwise update stairs, add a space\n\n  // call the function again at the current row with the updated stairs string\n\n  console.log('');\n}\n\n// analyse the problem\n// output should have n rows and n columns\n// each row should have n # characters and n - i spaces\n\n// row  \n// 0    #\n// 1    #  #\n// 2    #  #  #\n// 3    #  #  #  #\n// col `0  1  2  3\n\n// observe that we should end the problem if we hit n rows\n// observe that if stairs length === n, we are at the end of the row\n// observe that if stairs length <= row, \n  // we should add a # to stairs\n  // otherwise we should add a space to stairs\n\n// how recursive functions work\n// function printNumber(n: number): void { // always initialise optional argument\n//\n//  // always include a base case\n//  // decide if theres no more work and stop the recursion\n//   if (n === 0) {  \n//     return;\n//   }\n//\n//   console.log(n);\n//   printNumber(n - 1); // must make sure the argument is changed\n// }\n\n// printNumber(5);"
+          },
+          {
+            "title": "Not at end of row",
+            "explanation": "",
+            "code": "function steps(n: number, row: number = 0, stairs: string = ''): void { \n  // we need to add row and stairs to the arguments as we need to compare them\n  \n  // base case: return if n is equal to row index. means we reach the end of the problem\n  if (n === row) {\n    return;\n  }\n\n  // if n === stairs.length, means we are at the end of the row\n  if (n === stairs.length) {\n    // print stairs\n    console.log(stairs);\n    // call the function again with the next row index\n    return steps(n, row + 1);\n  }\n\n  // if column (stairs.length) is <= row index, means not at the end of the row \n  if (stairs.length <= row) {\n    // update stairs, add a #\n    stairs += '#';\n  } else {\n    // otherwise update stairs, add a space\n    stairs += ' ';\n  }\n\n  // call the function again at the current row with the updated stairs string\n  steps(n, row, stairs);\n}\n\n// analyse the problem\n// output should have n rows and n columns\n// each row should have n # characters and n - i spaces\n\n// row  \n// 0    #\n// 1    #  #\n// 2    #  #  #\n// 3    #  #  #  #\n// col `0  1  2  3\n\n// observe that we should end the problem if we hit n rows\n// observe that if stairs length === n, we are at the end of the row\n// observe that if stairs length <= row, \n  // we should add a # to stairs\n  // otherwise we should add a space to stairs\n\n// how recursive functions work\n// function printNumber(n: number): void { // always initialise optional argument\n//\n//  // always include a base case\n//  // decide if theres no more work and stop the recursion\n//   if (n === 0) {  \n//     return;\n//   }\n//\n//   console.log(n);\n//   printNumber(n - 1); // must make sure the argument is changed\n// }\n\n// printNumber(5);"
+          }
+        ]
+      }
+    }
+  ]
+}

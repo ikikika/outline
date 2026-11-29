@@ -1,0 +1,162 @@
+{
+  "slug": "matrix-spiral",
+  "title": "Matrix Spiral",
+  "order": 1,
+  "date": "2026-09-26",
+  "visible": true,
+  "difficulty": "easy",
+  "tags": [],
+  "patterns": [
+    "matrix"
+  ],
+  "description": "Write a function that accepts an integer N and returns a NxN spiral matrix.",
+  "constraints": [],
+  "examples": [
+    {
+      "input": "2",
+      "output": "[\n  [1, 2],\n  [4, 3]\n]"
+    },
+    {
+      "input": "3",
+      "output": "[\n  [1, 2, 3],\n  [8, 9, 4],\n  [7, 6, 5]\n]"
+    },
+    {
+      "input": "4",
+      "output": "[\n  [ 1,  2,  3,  4],\n  [12, 13, 14,  5],\n  [11, 16, 15,  6],\n  [10,  9,  8,  7]\n]"
+    }
+  ],
+  "functionName": {
+    "python": "matrix",
+    "javascript": "matrix",
+    "typescript": "matrix"
+  },
+  "starterCode": {
+    "python": "def matrix(n):\n    # Return the matrix.\n    pass\n",
+    "javascript": "function matrix(n) {\n  // Return the matrix.\n}\n",
+    "typescript": "function matrix(n: number): number[][] {\n  // Return the matrix.\n  return [];\n}\n"
+  },
+  "tests": [
+    {
+      "name": "returns a 2x2 matrix",
+      "args": [
+        2
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "returns a 3x3 matrix",
+      "args": [
+        3
+      ],
+      "expected": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          8,
+          9,
+          4
+        ],
+        [
+          7,
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "returns a 4x4 matrix",
+      "args": [
+        4
+      ],
+      "expected": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          12,
+          13,
+          14,
+          5
+        ],
+        [
+          11,
+          16,
+          15,
+          6
+        ],
+        [
+          10,
+          9,
+          8,
+          7
+        ]
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "approachName": "Loop through the matrix",
+      "summary": "Loop through the matrix and add the numbers to the matrix in a spiral order.",
+      "timeComplexity": "O(n^2)",
+      "spaceComplexity": "O(n^2)",
+      "technique": {
+        "primaryPattern": "matrix",
+        "optimal": true
+      },
+      "steps": {
+        "typescript": [
+          {
+            "title": "Start from the function shape",
+            "explanation": "",
+            "code": "function matrix(n: number): number[][] { \n  return [];\n}\n\n// understand the problem\n\n// each value will have 2 components, a row no and a column number value[row][column]\n// when working on a row, keep row component constant while column conponent changes\n// when working on a column, keep column component constant while row conponent changes\n\n// start a while loop. keep while loop running until startRow > endRow or startCol > endCol\n// inside the while loop, run a series of for loops to fill the circle\n// start with row 0 and col 0\n\n// for first row, fill up values with running sequence\n//  1  2  3  4\n//  *  *  *  *\n//  *  *  *  *\n//  *  *  *  *\n// run a for loop\n// move start row forward\n\n// for subsequent rows, fill up the right column first\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n//  *  *  *  7\n// run a for loop but only fill up the value for the last column\n// move end column backward\n\n// move in reverse order along the bottom row\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n// 10  9  8  7\n// fill up the bottom row in reverse order\n// move end row backward\n\n// move in reverse order along the left column\n//  1  2  3  4\n// 12  *  *  5\n// 11  *  *  6\n// 10  9  8  7\n// run a for loop but only fill up the values for the first column\n// move start column forward\n\n// continue with nextt iteration of while loop\n\n// use a for loop when u know the interations ahead of time \n// \"do this n times\"\n\n// use a while loop when iterations uncertain or dynamic\n// \"keep doing this while something is true\""
+          },
+          {
+            "title": "Plan",
+            "explanation": "",
+            "code": "function matrix(n: number): number[][] { \n\n  // keep track of 5 values: counter, startRow, endRow, startCol, endCol\n  let counter = 1;\n  let startRow = 0;\n  let endRow = n - 1;\n  let startCol = 0;\n  let endCol = n - 1;\n\n  // form a results array to store the matrix\n  const results: number[][] = [];\n  for (let i = 0; i < n; i++) {\n    results.push([]);\n  }\n\n  // use a while loop, it should continue running when startRow <= endRow and startCol <= endCol\n    // top row, fill in values from startCol(0) to endCol(n-1)\n    // increment startRow\n\n    // right col, fill in values from new startRow(1) to endRow(n-1)\n    // decrement endCol\n\n    // bottom row, fill in values from new endCol(n-2) to startCol(0)\n    // decrement endRow\n\n    // left col, fill in values from new endRow(n-2) to startRow(1)\n    // increment startCol\n\n  return results;\n}\n\n// understand the problem\n\n// each value will have 2 components, a row no and a column number value[row][column]\n// when working on a row, keep row component constant while column conponent changes\n// when working on a column, keep column component constant while row conponent changes\n\n// start a while loop. keep while loop running until startRow > endRow or startCol > endCol\n// inside the while loop, run a series of for loops to fill the circle\n// start with row 0 and col 0\n\n// for first row, fill up values with running sequence\n//  1  2  3  4\n//  *  *  *  *\n//  *  *  *  *\n//  *  *  *  *\n// run a for loop \n// move start row forward\n\n// for subsequent rows, fill up the right column first\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n//  *  *  *  7\n// run a for loop but only fill up the value for the last column\n// move end column backward\n\n// move in reverse order along the bottom row\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n// 10  9  8  7\n// fill up the bottom row in reverse order\n// move end row backward\n\n// move in reverse order along the left column\n//  1  2  3  4\n// 12  *  *  5\n// 11  *  *  6\n// 10  9  8  7\n// run a for loop but only fill up the values for the first column\n// move start column forward\n\n// continue with nextt iteration of while loop\n\n// use a for loop when u know the interations ahead of time \n// \"do this n times\"\n\n// use a while loop when iterations uncertain or dynamic\n// \"keep doing this while something is true\""
+          },
+          {
+            "title": "While loop",
+            "explanation": "",
+            "code": "function matrix(n: number): number[][] { \n\n  // keep track of 5 values: counter, startRow, endRow, startCol, endCol\n  let counter = 1;\n  let startRow = 0;\n  let endRow = n - 1;\n  let startCol = 0;\n  let endCol = n - 1;\n\n  // form a results array to store the matrix\n  const results: number[][] = [];\n  for (let i = 0; i < n; i++) {\n    results.push([]);\n  }\n\n  // use a while loop, it should continue running when startRow <= endRow and startCol <= endCol\n  while (startRow <= endRow && startCol <= endCol) {\n    // top row, fill in values from startCol(0) to endCol(n-1)\n    // increment startRow\n\n    // right col, fill in values from new startRow(1) to endRow(n-1)\n    // decrement endCol\n\n    // bottom row, fill in values from new endCol(n-2) to startCol(0)\n    // decrement endRow\n\n    // left col, fill in values from new endRow(n-2) to startRow(1)\n    // increment startCol\n  }\n\n  return results;\n}\n\n// understand the problem\n\n// each value will have 2 components, a row no and a column number value[row][column]\n// when working on a row, keep row component constant while column conponent changes\n// when working on a column, keep column component constant while row conponent changes\n\n// start a while loop. keep while loop running until startRow > endRow or startCol > endCol\n// inside the while loop, run a series of for loops to fill the circle\n// start with row 0 and col 0\n\n// for first row, fill up values with running sequence\n//  1  2  3  4\n//  *  *  *  *\n//  *  *  *  *\n//  *  *  *  *\n// run a for loop \n// move start row forward\n\n// for subsequent rows, fill up the right column first\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n//  *  *  *  7\n// run a for loop but only fill up the value for the last column\n// move end column backward\n\n// move in reverse order along the bottom row\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n// 10  9  8  7\n// fill up the bottom row in reverse order\n// move end row backward\n\n// move in reverse order along the left column\n//  1  2  3  4\n// 12  *  *  5\n// 11  *  *  6\n// 10  9  8  7\n// run a for loop but only fill up the values for the first column\n// move start column forward\n\n// continue with nextt iteration of while loop\n\n// use a for loop when u know the interations ahead of time \n// \"do this n times\"\n\n// use a while loop when iterations uncertain or dynamic\n// \"keep doing this while something is true\""
+          },
+          {
+            "title": "Top row",
+            "explanation": "",
+            "code": "function matrix(n: number): number[][] { \n\n  // keep track of 5 values: counter, startRow, endRow, startCol, endCol\n  let counter = 1;\n  let startRow = 0;\n  let endRow = n - 1;\n  let startCol = 0;\n  let endCol = n - 1;\n\n  // form a results array to store the matrix\n  const results: number[][] = [];\n  for (let i = 0; i < n; i++) {\n    results.push([]);\n  }\n\n  // use a while loop, it should continue running when startRow <= endRow and startCol <= endCol\n  while (startRow <= endRow && startCol <= endCol) {\n    // top row, fill in values from startCol(0) to endCol(n-1)\n    for (let i = startCol; i <= endCol; i++) {\n      results[startRow][i] = counter;\n      counter++;\n    }\n    // increment startRow\n    startRow++;\n\n    // right col, fill in values from new startRow(1) to endRow(n-1)\n    // decrement endCol\n\n    // bottom row, fill in values from new endCol(n-2) to startCol(0)\n    // decrement endRow\n\n    // left col, fill in values from new endRow(n-2) to startRow(1)\n    // increment startCol\n  }\n\n  return results;\n}\n\n// understand the problem\n\n// each value will have 2 components, a row no and a column number value[row][column]\n// when working on a row, keep row component constant while column conponent changes\n// when working on a column, keep column component constant while row conponent changes\n\n// start a while loop. keep while loop running until startRow > endRow or startCol > endCol\n// inside the while loop, run a series of for loops to fill the circle\n// start with row 0 and col 0\n\n// for first row, fill up values with running sequence\n//  1  2  3  4\n//  *  *  *  *\n//  *  *  *  *\n//  *  *  *  *\n// run a for loop \n// move start row forward\n\n// for subsequent rows, fill up the right column first\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n//  *  *  *  7\n// run a for loop but only fill up the value for the last column\n// move end column backward\n\n// move in reverse order along the bottom row\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n// 10  9  8  7\n// fill up the bottom row in reverse order\n// move end row backward\n\n// move in reverse order along the left column\n//  1  2  3  4\n// 12  *  *  5\n// 11  *  *  6\n// 10  9  8  7\n// run a for loop but only fill up the values for the first column\n// move start column forward\n\n// continue with nextt iteration of while loop\n\n// use a for loop when u know the interations ahead of time \n// \"do this n times\"\n\n// use a while loop when iterations uncertain or dynamic\n// \"keep doing this while something is true\""
+          },
+          {
+            "title": "Right column",
+            "explanation": "",
+            "code": "function matrix(n: number): number[][] { \n\n  // keep track of 5 values: counter, startRow, endRow, startCol, endCol\n  let counter = 1;\n  let startRow = 0;\n  let endRow = n - 1;\n  let startCol = 0;\n  let endCol = n - 1;\n\n  // form a results array to store the matrix\n  const results: number[][] = [];\n  for (let i = 0; i < n; i++) {\n    results.push([]);\n  }\n\n  // use a while loop, it should continue running when startRow <= endRow and startCol <= endCol\n  while (startRow <= endRow && startCol <= endCol) {\n    // top row, fill in values from startCol(0) to endCol(n-1)\n    for (let i = startCol; i <= endCol; i++) {\n      results[startRow][i] = counter;\n      counter++;\n    }\n    // increment startRow\n    startRow++;\n\n    // right col, fill in values from new startRow(1) to endRow(n-1)\n    for (let i = startRow; i <= endRow; i++) {\n      results[i][endCol] = counter;\n      counter++;\n    }\n    // decrement endCol\n    endCol--;\n\n    // bottom row, fill in values from new endCol(n-2) to startCol(0)\n    // decrement endRow\n\n    // left col, fill in values from new endRow(n-2) to startRow(1)\n    // increment startCol\n  }\n\n  return results;\n}\n\n// understand the problem\n\n// each value will have 2 components, a row no and a column number value[row][column]\n// when working on a row, keep row component constant while column conponent changes\n// when working on a column, keep column component constant while row conponent changes\n\n// start a while loop. keep while loop running until startRow > endRow or startCol > endCol\n// inside the while loop, run a series of for loops to fill the circle\n// start with row 0 and col 0\n\n// for first row, fill up values with running sequence\n//  1  2  3  4\n//  *  *  *  *\n//  *  *  *  *\n//  *  *  *  *\n// run a for loop \n// move start row forward\n\n// for subsequent rows, fill up the right column first\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n//  *  *  *  7\n// run a for loop but only fill up the value for the last column\n// move end column backward\n\n// move in reverse order along the bottom row\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n// 10  9  8  7\n// fill up the bottom row in reverse order\n// move end row backward\n\n// move in reverse order along the left column\n//  1  2  3  4\n// 12  *  *  5\n// 11  *  *  6\n// 10  9  8  7\n// run a for loop but only fill up the values for the first column\n// move start column forward\n\n// continue with nextt iteration of while loop\n\n// use a for loop when u know the interations ahead of time \n// \"do this n times\"\n\n// use a while loop when iterations uncertain or dynamic\n// \"keep doing this while something is true\""
+          },
+          {
+            "title": "Bottom row",
+            "explanation": "",
+            "code": "function matrix(n: number): number[][] { \n\n  // keep track of 5 values: counter, startRow, endRow, startCol, endCol\n  let counter = 1;\n  let startRow = 0;\n  let endRow = n - 1;\n  let startCol = 0;\n  let endCol = n - 1;\n\n  // form a results array to store the matrix\n  const results: number[][] = [];\n  for (let i = 0; i < n; i++) {\n    results.push([]);\n  }\n\n  // use a while loop, it should continue running when startRow <= endRow and startCol <= endCol\n  while (startRow <= endRow && startCol <= endCol) {\n    // top row, fill in values from startCol(0) to endCol(n-1)\n    for (let i = startCol; i <= endCol; i++) {\n      results[startRow][i] = counter;\n      counter++;\n    }\n    // increment startRow\n    startRow++;\n\n    // right col, fill in values from new startRow(1) to endRow(n-1)\n    for (let i = startRow; i <= endRow; i++) {\n      results[i][endCol] = counter;\n      counter++;\n    }\n    // decrement endCol\n    endCol--;\n\n    // bottom row, fill in values from new endCol(n-2) to startCol(0)\n    for (let i = endCol; i >= startCol; i--) {\n      results[endRow][i] = counter;\n      counter++;\n    }\n    // decrement endRow\n    endRow--;\n\n    // left col, fill in values from new endRow(n-2) to startRow(1)\n    // increment startCol\n  }\n\n  return results;\n}\n\n// understand the problem\n\n// each value will have 2 components, a row no and a column number value[row][column]\n// when working on a row, keep row component constant while column conponent changes\n// when working on a column, keep column component constant while row conponent changes\n\n// start a while loop. keep while loop running until startRow > endRow or startCol > endCol\n// inside the while loop, run a series of for loops to fill the circle\n// start with row 0 and col 0\n\n// for first row, fill up values with running sequence\n//  1  2  3  4\n//  *  *  *  *\n//  *  *  *  *\n//  *  *  *  *\n// run a for loop \n// move start row forward\n\n// for subsequent rows, fill up the right column first\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n//  *  *  *  7\n// run a for loop but only fill up the value for the last column\n// move end column backward\n\n// move in reverse order along the bottom row\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n// 10  9  8  7\n// fill up the bottom row in reverse order\n// move end row backward\n\n// move in reverse order along the left column\n//  1  2  3  4\n// 12  *  *  5\n// 11  *  *  6\n// 10  9  8  7\n// run a for loop but only fill up the values for the first column\n// move start column forward\n\n// continue with nextt iteration of while loop\n\n// use a for loop when u know the interations ahead of time \n// \"do this n times\"\n\n// use a while loop when iterations uncertain or dynamic\n// \"keep doing this while something is true\""
+          },
+          {
+            "title": "Left column",
+            "explanation": "",
+            "code": "function matrix(n: number): number[][] { \n\n  // keep track of 5 values: counter, startRow, endRow, startCol, endCol\n  let counter = 1;\n  let startRow = 0;\n  let endRow = n - 1;\n  let startCol = 0;\n  let endCol = n - 1;\n\n  // form a results array to store the matrix\n  const results: number[][] = [];\n  for (let i = 0; i < n; i++) {\n    results.push([]);\n  }\n\n  // use a while loop, it should continue running when startRow <= endRow and startCol <= endCol\n  while (startRow <= endRow && startCol <= endCol) {\n    // top row, fill in values from startCol(0) to endCol(n-1)\n    for (let i = startCol; i <= endCol; i++) {\n      results[startRow][i] = counter;\n      counter++;\n    }\n    // increment startRow\n    startRow++;\n\n    // right col, fill in values from new startRow(1) to endRow(n-1)\n    for (let i = startRow; i <= endRow; i++) {\n      results[i][endCol] = counter;\n      counter++;\n    }\n    // decrement endCol\n    endCol--;\n\n    // bottom row, fill in values from new endCol(n-2) to startCol(0)\n    for (let i = endCol; i >= startCol; i--) {\n      results[endRow][i] = counter;\n      counter++;\n    }\n    // decrement endRow\n    endRow--;\n\n    // left col, fill in values from new endRow(n-2) to startRow(1)\n    for (let i = endRow; i >= startRow; i--) {\n      results[i][startCol] = counter;\n      counter++;\n    }\n    // increment startCol\n    startCol++;\n  }\n\n  return results;\n}\n\n// understand the problem\n\n// each value will have 2 components, a row no and a column number value[row][column]\n// when working on a row, keep row component constant while column conponent changes\n// when working on a column, keep column component constant while row conponent changes\n\n// start a while loop. keep while loop running until startRow > endRow or startCol > endCol\n// inside the while loop, run a series of for loops to fill the circle\n// start with row 0 and col 0\n\n// for first row, fill up values with running sequence\n//  1  2  3  4\n//  *  *  *  *\n//  *  *  *  *\n//  *  *  *  *\n// run a for loop \n// move start row forward\n\n// for subsequent rows, fill up the right column first\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n//  *  *  *  7\n// run a for loop but only fill up the value for the last column\n// move end column backward\n\n// move in reverse order along the bottom row\n//  1  2  3  4\n//  *  *  *  5\n//  *  *  *  6\n// 10  9  8  7\n// fill up the bottom row in reverse order\n// move end row backward\n\n// move in reverse order along the left column\n//  1  2  3  4\n// 12  *  *  5\n// 11  *  *  6\n// 10  9  8  7\n// run a for loop but only fill up the values for the first column\n// move start column forward\n\n// continue with nextt iteration of while loop\n\n// use a for loop when u know the interations ahead of time \n// \"do this n times\"\n\n// use a while loop when iterations uncertain or dynamic\n// \"keep doing this while something is true\""
+          }
+        ]
+      }
+    }
+  ]
+}
